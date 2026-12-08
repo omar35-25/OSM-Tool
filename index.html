@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>محلل تكتيكات المدرب الأفضل (OSM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111a2e;
+      --bg-soft: #17233b;
+      --bg-input: #0e1729;
+      --border: #253453;
+      --border-strong: #334870;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #132240 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 12px 32px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #13203a, #0f1a30);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .autosave-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Sticky Top Tabs */
+    .top-tabs-wrap {
+      position: sticky;
+      top: 6px;
+      z-index: 40;
+      margin-bottom: 14px;
+    }
+
+    .top-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      background: rgba(17, 26, 46, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #03150e;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-highlight {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, #13213b 0%, #10192c 100%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .sub-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sub-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2-mobile {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: transparent;
+      color: #041810;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Pill Toggle Groups */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .pill-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.3);
+    }
+
+    .pill-btn.ref-green.active { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #4ade80; }
+    .pill-btn.ref-blue.active { background: rgba(56,189,248,0.2); border-color: #38bdf8; color: #7dd3fc; }
+    .pill-btn.ref-yellow.active { background: rgba(234,179,8,0.2); border-color: #eab308; color: #fde047; }
+    .pill-btn.ref-orange.active { background: rgba(249,115,22,0.22); border-color: #f97316; color: #fdba74; }
+    .pill-btn.ref-red.active { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fca5a5; }
+
+    /* Boost Checkboxes */
+    .boost-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .boost-toggle:last-child { margin-bottom: 0; }
+
+    .boost-toggle.on {
+      border-color: var(--primary);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .boost-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .boost-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .boost-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .boost-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* File Upload Mobile-Safe Overlay */
+    .file-btn-wrap {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .file-btn-wrap input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 40px;
+    }
+
+    .file-status {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    /* Pinned Matches Section */
+    .pinned-section {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(17, 26, 46, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .pinned-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pinned-header h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pinned-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .pinned-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .pinned-matchup {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .pinned-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .pinned-style {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .pinned-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-pair {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 170px;
+    }
+
+    .score-pair input {
+      min-height: 38px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .score-sep {
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    /* Power Bar */
+    .power-bar-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .power-numbers {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .power-track {
+      height: 12px;
+      background: #23304d;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .power-fill-my {
+      background: linear-gradient(90deg, #059669, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .power-fill-opp {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      transition: width 0.25s ease;
+    }
+
+    .power-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 560px) {
+      .power-breakdown {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Result Hero */
+    .result-hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      margin-bottom: 14px;
+    }
+
+    .hero-formation {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #34d399;
+      line-height: 1.15;
+    }
+
+    .hero-style {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-green { background: var(--primary-soft); color: #34d399; border-color: rgba(16,185,129,0.4); }
+    .badge-blue { background: var(--accent-soft); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+    .badge-warn { background: var(--warn-soft); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+    .badge-danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+    .badge-muted { background: rgba(148,163,184,0.12); color: var(--text-muted); border-color: rgba(148,163,184,0.28); }
+
+    /* Pitch SVG */
+    .pitch-wrap {
+      background: #0d2b1d;
+      border: 1px solid #1e5638;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .pitch-wrap svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    /* Stat Tiles */
+    .tile {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .tile-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .tile-value {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .tile-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Sliders Display */
+    .slider-row {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+    }
+
+    .slider-row:last-child { margin-bottom: 0; }
+
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .slider-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .slider-val {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .slider-bar-bg {
+      height: 10px;
+      background: #0d1629;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .slider-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+    }
+
+    /* Alerts */
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .alert-info {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    /* 11-Player Calc Grid */
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .players-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .player-cell label {
+      font-size: 0.72rem;
+      margin-bottom: 3px;
+    }
+
+    .player-cell input {
+      min-height: 38px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    /* Trade Range Input */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">⚽</div>
+        <div>
+          <h1>محلل المدرب الأفضل (OSM)</h1>
+          <p>تكتيكات مضادة • قراءة سكرين شوت • حاسبة التجارة</p>
+        </div>
+      </div>
+      <span class="autosave-pill" id="autosaveStatus">💾 حفظ تلقائي</span>
+    </header>
+
+    <!-- Sticky Top Tabs (2 Tabs Only) -->
+    <div class="top-tabs-wrap">
+      <nav class="top-tabs" aria-label="التبويبات الرئيسية">
+        <button class="tab-btn active" id="tabBtnMatch" onclick="switchTab('match')">🎯 تحليل الماتش</button>
+        <button class="tab-btn" id="tabBtnTrade" onclick="switchTab('trade')">💰 حاسبة التجارة</button>
+      </nav>
+    </div>
+
+    <!-- ==================== TAB 1: MATCH ANALYZER ==================== -->
+    <main id="tabMatch" class="tab-panel active">
+
+      <!-- Pinned Matches (Only visible when there are pending matches) -->
+      <section id="pinnedMatchesSection" class="pinned-section hidden">
+        <div class="pinned-header">
+          <h2>📌 ماتشات قيد الانتظار (<span id="pinnedCount">0</span>)</h2>
+          <span style="font-size:0.75rem;color:var(--text-muted);">اكتب النتيجة بعد الماتش لتحديث نسب النجاح</span>
+        </div>
+        <div id="pinnedMatchesList"></div>
+      </section>
+
+      <!-- Card 1: Teams Data + Screenshot + 11-Player Calculator -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">1</span> بيانات الفريقين والتشكيلة</h2>
+          <button class="btn btn-warn btn-sm" onclick="resetNewMatch()">🔄 ماتش جديد</button>
+        </div>
+
+        <!-- Screenshot Auto-Extract -->
+        <div class="sub-box">
+          <div class="sub-title">
+            <span>📸 استخراج تلقائي من سكرين شوت اللعبة</span>
+            <button class="btn btn-sm" onclick="toggleApiKeyBox()">⚙️ مفتاح الذكاء الاصطناعي</button>
+          </div>
+
+          <div id="apiKeyBox" class="hidden" style="margin-bottom:10px;padding:10px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);">
+            <div class="field">
+              <label for="geminiApiKeyInput">مفتاح Gemini API المجاني (لتشغيل قراءة الصور على GitHub Pages)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="password" id="geminiApiKeyInput" placeholder="الصق المفتاح هنا (AIza...)" />
+                <button class="btn btn-primary btn-sm" onclick="saveApiKey()">حفظ</button>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">يُحفظ المفتاح محلياً على جهازك فقط.</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- My Team Screenshot -->
+            <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:10px;">
+              <div style="font-size:0.82rem;font-weight:800;margin-bottom:7px;color:#34d399;">🟢 سكرين شوت فريقي</div>
+              <div class="file-btn-wrap">
+                <span>📷 اختر صورة تشكيلتي</span>
+                <input type="file" id="myScreenshotInput" accept="image/*" onchange="handleMyScreenshot(this)" />
+              </div>
+              <div class="file-status" id="myScreenshotStatus">يقرأ التقييم، الـ 11 لاعب، ويكشف بونص الجنسية (6+)</div>
+              <div id="myPlayersDetectedWrap" class="hidden" style="margin-top:6px;">
+                <details>
+                  <summary id="myNatSummary">تفاصيل الجنسيات المكتشفة</summary>
+                  <div id="myPlayersDetectedList" style="font-size:0.75rem;color:var(--text-muted);margin-top:5px;"></div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Opponent Screenshots -->
+            <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:10px;">
+              <div style="font-size:0.82rem;font-weight:800;margin-bottom:7px;color:#fca5a5;">🔴 سكرين شوت الخصم / الجاسوس</div>
+              <div class="grid-2 grid-2-mobile" style="gap:6px;margin-bottom:7px;">
+                <div class="file-btn-wrap" style="font-size:0.76rem;padding:7px;">
+                  <span id="oppLineupLabel">1️⃣ تشكيلة الخصم</span>
+                  <input type="file" id="oppLineupFile" accept="image/*" onchange="handleOppFileSelect('lineup', this)" />
+                </div>
+                <div class="file-btn-wrap" style="font-size:0.76rem;padding:7px;">
+                  <span id="oppSpyLabel">2️⃣ تقرير الجاسوس</span>
+                  <input type="file" id="oppSpyFile" accept="image/*" onchange="handleOppFileSelect('spy', this)" />
+                </div>
+              </div>
+              <button class="btn btn-accent btn-sm btn-full" id="analyzeOppBtn" onclick="analyzeOppScreenshots()">🔍 تحليل صور الخصم وتحديث التكتيك</button>
+              <div class="file-status" id="oppScreenshotStatus">ارفع صورة واحدة أو الصورتين معاً ثم اضغط تحليل</div>
+              <div id="oppPlayersDetectedWrap" class="hidden" style="margin-top:6px;">
+                <details>
+                  <summary id="oppNatSummary">تفاصيل جنسيات الخصم المكتشفة</summary>
+                  <div id="oppPlayersDetectedList" style="font-size:0.75rem;color:var(--text-muted);margin-top:5px;"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Ratings & Formations -->
+        <div class="grid-2">
+          <!-- My Team Inputs -->
+          <div class="sub-box" style="margin-bottom:0;">
+            <div class="sub-title" style="color:#34d399;">
+              <span>🛡️ بيانات فريقي</span>
+              <button class="btn btn-sm" onclick="toggle11Calc()">🧮 حاسبة الـ 11 لاعب</button>
+            </div>
+            <div class="field">
+              <label for="myRating">متوسط تقييم فريقي (1 إلى 150)</label>
+              <input type="number" id="myRating" min="1" max="150" step="0.1" value="90" oninput="onMatchInputChange()" />
+            </div>
+            <div class="field">
+              <label for="myFormation">🧩 تشكيلة فريقي</label>
+              <select id="myFormation" onchange="onMyFormationChange()">
+                <option value="auto">تلقائي (أفضل مضاد مقترح)</option>
+                <option value="4-3-3 A">4-3-3 A</option>
+                <option value="4-3-3 B">4-3-3 B</option>
+                <option value="4-2-3-1">4-2-3-1</option>
+                <option value="4-5-1">4-5-1</option>
+                <option value="4-4-2 A">4-4-2 A</option>
+                <option value="4-4-2 B">4-4-2 B</option>
+                <option value="5-3-1-1">5-3-1-1</option>
+                <option value="5-3-2">5-3-2</option>
+                <option value="5-2-3 A">5-2-3 A</option>
+                <option value="3-4-3 A">3-4-3 A</option>
+                <option value="3-5-2">3-5-2</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Opponent Inputs -->
+          <div class="sub-box" style="margin-bottom:0;">
+            <div class="sub-title" style="color:#fca5a5;">
+              <span>🕵️ بيانات الخصم وتقرير الجاسوس</span>
+            </div>
+            <div class="grid-2 grid-2-mobile" style="gap:8px;">
+              <div class="field">
+                <label for="oppRating">تقييم الخصم</label>
+                <input type="number" id="oppRating" min="1" max="150" step="0.1" value="88" oninput="onMatchInputChange()" />
+              </div>
+              <div class="field">
+                <label for="oppFormation">تشكيلة الخصم</label>
+                <select id="oppFormation" onchange="onMatchInputChange()">
+                  <option value="4-3-3 A">4-3-3 A</option>
+                  <option value="4-3-3 B">4-3-3 B</option>
+                  <option value="4-2-3-1">4-2-3-1</option>
+                  <option value="4-5-1">4-5-1</option>
+                  <option value="4-4-2 A">4-4-2 A</option>
+                  <option value="4-4-2 B">4-4-2 B</option>
+                  <option value="5-3-1-1">5-3-1-1</option>
+                  <option value="5-3-2">5-3-2</option>
+                  <option value="5-2-3 A">5-2-3 A</option>
+                  <option value="3-4-3 A">3-4-3 A</option>
+                  <option value="3-5-2">3-5-2</option>
+                  <option value="6-3-1">6-3-1</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3" style="gap:8px;margin-top:8px;">
+              <div class="field">
+                <label for="oppStyle">أسلوب الخصم</label>
+                <select id="oppStyle" onchange="onMatchInputChange()">
+                  <option value="unknown">غير معروف</option>
+                  <option value="اللعب على الأجناب">اللعب على الأجناب</option>
+                  <option value="التمريرات">التمريرات</option>
+                  <option value="التسديد عن بعد">التسديد عن بعد</option>
+                  <option value="الهجمات المرتدة">الهجمات المرتدة</option>
+                  <option value="الكرات الطويلة">الكرات الطويلة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="oppMarking">رقابة الخصم</label>
+                <select id="oppMarking" onchange="onMatchInputChange()">
+                  <option value="unknown">غير معروف</option>
+                  <option value="دفاع منطقة">دفاع منطقة</option>
+                  <option value="رقابة رجل لرجل">رقابة رجل لرجل</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="oppOffside">مصيدة التسلل</label>
+                <select id="oppOffside" onchange="onMatchInputChange()">
+                  <option value="unknown">غير معروف</option>
+                  <option value="لا">لا</option>
+                  <option value="نعم">نعم</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible 11-Player Calculator -->
+        <div id="calc11Box" class="sub-box hidden" style="margin-top:12px;">
+          <div class="sub-title">
+            <span>🧮 حاسبة متوسط الـ 11 لاعب (الأساسيين أو البدلاء)</span>
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text);cursor:pointer;margin:0;">
+              <input type="checkbox" id="calc11AutoSync" checked onchange="onMatchInputChange()" />
+              تحديث تقييم فريقي تلقائياً
+            </label>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div class="field">
+              <label for="calc11FormationMode">مسميات المراكز</label>
+              <select id="calc11FormationMode" onchange="render11Inputs(); onMatchInputChange();">
+                <option value="sync">تزامن مع تشكيلتي</option>
+                <option value="generic">ترقيم عام (لاعب 1 إلى 11)</option>
+                <option value="4-3-3 A">4-3-3 A</option>
+                <option value="4-3-3 B">4-3-3 B</option>
+                <option value="4-2-3-1">4-2-3-1</option>
+                <option value="4-5-1">4-5-1</option>
+                <option value="4-4-2 A">4-4-2 A</option>
+                <option value="4-4-2 B">4-4-2 B</option>
+                <option value="5-3-1-1">5-3-1-1</option>
+                <option value="5-3-2">5-3-2</option>
+                <option value="3-4-3 A">3-4-3 A</option>
+                <option value="3-5-2">3-5-2</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc11QuickInput">إدخال سريع (11 رقم بينهم مسافة أو فاصلة)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="calc11QuickInput" placeholder="مثال: 92 89 90 88 91 93 87 90 94 91 89" />
+                <button class="btn btn-accent btn-sm" onclick="applyQuick11()">تطبيق</button>
+              </div>
+            </div>
+          </div>
+          <div id="calc11Grid" class="players-grid"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);">
+            <div style="font-size:0.84rem;font-weight:800;">
+              المُدخل: <span id="calc11Count" style="color:var(--accent);">0</span> / 11 • المتوسط: <span id="calc11Avg" style="color:var(--primary);font-size:1rem;">—</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-primary btn-sm" onclick="push11AvgToRating()">اعتماد المتوسط</button>
+              <button class="btn btn-sm" onclick="clear11Calc()">مسح الخانات</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Match Conditions & Boosts -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">2</span> ظروف الماتش والتعزيزات</h2>
+        </div>
+
+        <!-- Goal + Venue + Pitch Level -->
+        <div class="grid-2">
+          <div class="sub-box">
+            <div class="sub-title">🎯 هدف المباراة (درجة الحذر)</div>
+            <div class="pill-group" id="goalGroup">
+              <button class="pill-btn active" data-val="safe" onclick="setPill('matchGoal','safe')">🛡️ فوز مضمون (أمان)</button>
+              <button class="pill-btn" data-val="balanced" onclick="setPill('matchGoal','balanced')">⚖️ متوازن</button>
+              <button class="pill-btn" data-val="score" onclick="setPill('matchGoal','score')">🔥 فرق أهداف</button>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-title">🏟️ أرض المباراة ومستوى الملعب</div>
+            <div class="pill-group" id="venueGroup" style="margin-bottom:9px;">
+              <button class="pill-btn active" data-val="home" onclick="setPill('venue','home')">على أرضي</button>
+              <button class="pill-btn" data-val="neutral" onclick="setPill('venue','neutral')">ملعب محايد</button>
+              <button class="pill-btn" data-val="away" onclick="setPill('venue','away')">خارج أرضي</button>
+            </div>
+            <div id="pitchLevelWrap">
+              <div style="font-size:0.76rem;color:var(--text-muted);font-weight:700;margin-bottom:5px;">مستوى تطوير أرضية الملعب (لصاحب الأرض)</div>
+              <div class="pill-group" id="pitchGroup">
+                <button class="pill-btn" data-val="0" onclick="setPill('pitchLevel','0')">مستوى 0 (0%)</button>
+                <button class="pill-btn" data-val="1" onclick="setPill('pitchLevel','1')">مستوى 1 (+2%)</button>
+                <button class="pill-btn" data-val="2" onclick="setPill('pitchLevel','2')">مستوى 2 (+4%)</button>
+                <button class="pill-btn active" data-val="3" onclick="setPill('pitchLevel','3')">مستوى 3 (+6%)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Referee -->
+        <div class="sub-box">
+          <div class="sub-title">🟨 لون الحكم (تشدد الحكم)</div>
+          <div class="pill-group" id="refGroup">
+            <button class="pill-btn ref-green" data-val="green" onclick="setPill('referee','green')">🟢 أخضر (متساهل)</button>
+            <button class="pill-btn ref-blue" data-val="blue" onclick="setPill('referee','blue')">🔵 أزرق (هادئ)</button>
+            <button class="pill-btn ref-yellow active" data-val="yellow" onclick="setPill('referee','yellow')">🟡 أصفر (متوسط)</button>
+            <button class="pill-btn ref-orange" data-val="orange" onclick="setPill('referee','orange')">🟠 برتقالي (صارم)</button>
+            <button class="pill-btn ref-red" data-val="red" onclick="setPill('referee','red')">🔴 أحمر (شديد جداً)</button>
+          </div>
+        </div>
+
+        <!-- Boosts Side-by-Side -->
+        <div class="grid-2">
+          <div class="sub-box" style="margin-bottom:0;">
+            <div class="sub-title" style="color:#34d399;">⚡ تعزيزات فريقي</div>
+            <label class="boost-toggle" id="lblMyCamp">
+              <div class="boost-meta">
+                <span class="boost-name">🏕️ معسكر تدريب</span>
+                <span class="boost-desc">+25% قوة محرك (≈ +11.5% مكافئ تقييم)</span>
+              </div>
+              <input type="checkbox" id="myCamp" onchange="onMatchInputChange()" />
+            </label>
+            <label class="boost-toggle" id="lblMySecret">
+              <div class="boost-meta">
+                <span class="boost-name">🕶️ تدريب سري</span>
+                <span class="boost-desc">+2% تعزيز إضافي + حجب التكتيك</span>
+              </div>
+              <input type="checkbox" id="mySecret" onchange="onMatchInputChange()" />
+            </label>
+            <label class="boost-toggle" id="lblMyNat">
+              <div class="boost-meta">
+                <span class="boost-name">🌍 بونص الجنسية (6+ لاعبين)</span>
+                <span class="boost-desc" id="myNatDesc">+3% تناغم وقوة خفية</span>
+              </div>
+              <input type="checkbox" id="myNatBonus" onchange="onMatchInputChange()" />
+            </label>
+          </div>
+
+          <div class="sub-box" style="margin-bottom:0;">
+            <div class="sub-title" style="color:#fca5a5;">⚡ تعزيزات الخصم</div>
+            <label class="boost-toggle" id="lblOppCamp">
+              <div class="boost-meta">
+                <span class="boost-name">🏕️ معسكر تدريب الخصم</span>
+                <span class="boost-desc">+25% قوة محرك (≈ +11.5% مكافئ تقييم)</span>
+              </div>
+              <input type="checkbox" id="oppCamp" onchange="onMatchInputChange()" />
+            </label>
+            <label class="boost-toggle" id="lblOppSecret">
+              <div class="boost-meta">
+                <span class="boost-name">🕶️ تدريب سري للخصم</span>
+                <span class="boost-desc">+2% تعزيز إضافي + حجب الجاسوس</span>
+              </div>
+              <input type="checkbox" id="oppSecret" onchange="onMatchInputChange()" />
+            </label>
+            <label class="boost-toggle" id="lblOppNat">
+              <div class="boost-meta">
+                <span class="boost-name">🌍 بونص الجنسية للخصم (6+)</span>
+                <span class="boost-desc" id="oppNatDesc">+3% تناغم وقوة خفية</span>
+              </div>
+              <input type="checkbox" id="oppNatBonus" onchange="onMatchInputChange()" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Effective Power Indicator -->
+        <div class="power-bar-box">
+          <div class="power-numbers">
+            <span style="color:#34d399;">قوتي الفعّالة: <span id="effMyPower">0</span></span>
+            <span id="powerDiffBadge" class="badge badge-green">متكافئ</span>
+            <span style="color:#fca5a5;">قوة الخصم: <span id="effOppPower">0</span></span>
+          </div>
+          <div class="power-track">
+            <div id="powerFillMy" class="power-fill-my" style="width:50%;"></div>
+            <div id="powerFillOpp" class="power-fill-opp" style="width:50%;"></div>
+          </div>
+          <div class="power-breakdown">
+            <div id="myPowerBreakdown"></div>
+            <div id="oppPowerBreakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Result & Suggested Tactic -->
+      <section class="card card-highlight">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">3</span> النتيجة والتكتيك المقترح</h2>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn btn-warn btn-sm" onclick="pinCurrentMatch()">📌 تثبيت الماتش ده</button>
+            <button class="btn btn-primary btn-sm" onclick="copyTacticText()">📋 نسخ التكتيك</button>
+          </div>
+        </div>
+
+        <!-- Hero Formation & Confidence Badge -->
+        <div class="result-hero">
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">التشكيلة وأسلوب اللعب المقترح</div>
+            <div class="hero-formation" id="resFormation">4-3-3 A</div>
+            <div class="hero-style" id="resStyle">أسلوب اللعب: اللعب على الأجناب</div>
+            <div class="badge-row" id="resBadgesRow"></div>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;margin-bottom:4px;">المضاد البديل</div>
+            <button class="btn btn-accent btn-sm" id="altFormationBtn" onclick="applyAltFormation()">تبديل إلى 4-2-3-1</button>
+          </div>
+        </div>
+
+        <!-- Smart Alerts (Including Low Success Rate Warning >= 3 matches) -->
+        <div id="resAlertsWrap"></div>
+
+        <!-- Tactical Pitch SVG -->
+        <div class="pitch-wrap">
+          <svg id="pitchSvg" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" aria-label="ملعب تكتيكي"></svg>
+        </div>
+
+        <!-- Line Tactics -->
+        <div class="sub-box">
+          <div class="sub-title">📍 التمركزات (أدوار الخطوط)</div>
+          <div class="grid-3">
+            <div class="tile">
+              <div class="tile-label">الهجوم</div>
+              <div class="tile-value" id="resAttack">—</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">خط الوسط</div>
+              <div class="tile-value" id="resMidfield">—</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">الدفاع</div>
+              <div class="tile-value" id="resDefense">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marking, Offside & Tackling -->
+        <div class="sub-box">
+          <div class="sub-title">🛡️ التنظيم الدفاعي وقطع الكرة</div>
+          <div class="grid-3">
+            <div class="tile">
+              <div class="tile-label">الرقابة</div>
+              <div class="tile-value" id="resMarking">—</div>
+              <div class="tile-note" id="resMarkingReason"></div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">مصيدة التسلل</div>
+              <div class="tile-value" id="resOffside">—</div>
+              <div class="tile-note" id="resOffsideReason"></div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">قطع الكرة</div>
+              <div class="tile-value" id="resTackling">—</div>
+              <div class="tile-note" id="resTacklingReason"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Sliders -->
+        <div class="sub-box" style="margin-bottom:0;">
+          <div class="sub-title">🎚️ السلايدرز التلاتة (بنفس مسميات اللعبة)</div>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span class="slider-name">الضغط على الخصم</span>
+              <span class="slider-val" id="resPressingVal">65 — متوازن</span>
+            </div>
+            <div class="slider-bar-bg"><div class="slider-bar-fill" id="resPressingBar" style="width:65%;"></div></div>
+          </div>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span class="slider-name">العقلية</span>
+              <span class="slider-val" id="resStyleSliderVal">65 — متوازن</span>
+            </div>
+            <div class="slider-bar-bg"><div class="slider-bar-fill" id="resStyleSliderBar" style="width:65%;"></div></div>
+          </div>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span class="slider-name">إيقاع اللعب</span>
+              <span class="slider-val" id="resTempoVal">65 — التمرير السريع</span>
+            </div>
+            <div class="slider-bar-bg"><div class="slider-bar-fill" id="resTempoBar" style="width:65%;"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: TRADE CALCULATOR ==================== -->
+    <main id="tabTrade" class="tab-panel">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">💰</span> حاسبة التجارة والبيع السريع</h2>
+          <button class="btn btn-sm" onclick="resetTradeCalc()">🧹 تصفير</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="tradeRating">تقييم اللاعب الحالي (OVR)</label>
+            <input type="number" id="tradeRating" min="40" max="150" value="84" oninput="onTradeInputChange(true)" />
+          </div>
+          <div class="field">
+            <label for="tradeValue">قيمة اللاعب في السوق (مليون)</label>
+            <input type="number" id="tradeValue" min="0.1" max="300" step="0.1" value="12.5" oninput="onTradeInputChange(true)" />
+          </div>
+          <div class="field">
+            <label for="tradeBuyPrice">سعر الشراء (اختياري - مليون)</label>
+            <input type="number" id="tradeBuyPrice" min="0" max="300" step="0.1" placeholder="اختياري" oninput="onTradeInputChange(false)" />
+          </div>
+        </div>
+
+        <label class="boost-toggle" id="lblTradeMadness" style="margin-top:10px;">
+          <div class="boost-meta">
+            <span class="boost-name">🔥 إيفنت «جنون الانتقالات» (Transfer Madness) شغّال؟</span>
+            <span class="boost-desc">يرفع سرعة البيع بشكل كبير ويسمح بالبيع على أقصى سعر 2.5×</span>
+          </div>
+          <input type="checkbox" id="tradeMadness" onchange="onTradeInputChange(true)" />
+        </label>
+      </section>
+
+      <section class="card card-highlight">
+        <div class="card-header">
+          <h2 class="card-title">📊 نتائج التسعير والوقت المتوقع</h2>
+          <span id="tradeSpeedBadge" class="badge badge-green">🟢 صاروخي</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="tile">
+            <div class="tile-label">السعر المقترح للبيع السريع</div>
+            <div class="tile-value" style="color:#34d399;font-size:1.18rem;" id="tradeSuggestedPrice">0M</div>
+            <div class="tile-note" id="tradeSuggestedMult">المضاعف: 2.5×</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">أقصى سعر بيع مسموح (2.5×)</div>
+            <div class="tile-value" style="color:var(--accent);font-size:1.18rem;" id="tradeMaxPrice">0M</div>
+            <div class="tile-note">الحد الأقصى في اللعبة</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">⏱️ الوقت المتوقع للبيع</div>
+            <div class="tile-value" style="color:#fbbf24;font-size:1.05rem;" id="tradeEtaText">—</div>
+            <div class="tile-note" id="tradeEtaNote">حسب السعر المختار حالياً</div>
+          </div>
+        </div>
+
+        <!-- Experiment Price Slider -->
+        <div class="sub-box">
+          <div class="sub-title">
+            <span>🎛️ جرّب تزوّد السعر وشوف الوقت والربح هيتغيروا إزاي</span>
+            <span style="color:#34d399;font-size:0.95rem;" id="tradeCustomDisplay">0M (2.50×)</span>
+          </div>
+
+          <input type="range" id="tradeCustomSlider" min="1.2" max="2.5" step="0.05" value="2.5" oninput="onTradeSliderChange()" />
+
+          <div class="pill-group" style="margin-top:9px;">
+            <button class="pill-btn" onclick="stepTradeMult(-0.1)">-0.1×</button>
+            <button class="pill-btn" onclick="stepTradeMult(0.1)">+0.1×</button>
+            <button class="pill-btn" onclick="setTradeMultTo('suggested')">المقترح</button>
+            <button class="pill-btn" onclick="setTradeMultTo('max')">أقصى 2.5×</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:11px;">
+            <div class="tile">
+              <div class="tile-label">الفرق في الربح مقارنة بالمقترح</div>
+              <div class="tile-value" id="tradeDiffProfit">0.0M</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">الفرق في وقت الانتظار</div>
+              <div class="tile-value" id="tradeDiffEta">نفس الوقت</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Net Profit -->
+        <div class="sub-box" style="margin-bottom:0;">
+          <div class="sub-title">💵 صافي الربح المتوقع (على السعر المختار)</div>
+          <div class="grid-2">
+            <div class="tile">
+              <div class="tile-label" id="tradeProfitLabel">الربح مقارنة بقيمة اللاعب</div>
+              <div class="tile-value" style="color:#34d399;font-size:1.2rem;" id="tradeNetProfit">0.0M</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">نسبة العائد</div>
+              <div class="tile-value" style="color:var(--accent);font-size:1.2rem;" id="tradeProfitPct">0%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ==================== STORAGE KEYS ==================== */
+    const STORAGE_KEYS = {
+      STATE: 'osm_tool_autosave_v2',
+      PINNED: 'osm_pinned_matches_v1',
+      STATS: 'osm_tactic_stats_v1',
+      API_KEY: 'osm_gemini_api_key_v1'
+    };
+
+    /* ==================== FORMATIONS & POSITIONS ==================== */
+    const FORMATION_LABELS = {
+      '4-3-3 A': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط أيمن (CM)', 'وسط هجومي (CAM)', 'وسط أيسر (CM)', 'جناح أيمن (RW)', 'مهاجم (ST)', 'جناح أيسر (LW)'],
+      '4-3-3 B': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط أيمن (CM)', 'وسط دفاعي (CDM)', 'وسط أيسر (CM)', 'جناح أيمن (RW)', 'مهاجم (ST)', 'جناح أيسر (LW)'],
+      '4-2-3-1': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط دفاعي (CDM)', 'وسط دفاعي (CDM)', 'وسط أيمن (RM)', 'وسط هجومي (CAM)', 'وسط أيسر (LM)', 'مهاجم (ST)'],
+      '4-5-1':   ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط أيمن (RM)', 'وسط (CM)', 'وسط دفاعي (CDM)', 'وسط (CM)', 'وسط أيسر (LM)', 'مهاجم (ST)'],
+      '4-4-2 A': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط أيمن (RM)', 'وسط (CM)', 'وسط (CM)', 'وسط أيسر (LM)', 'مهاجم (ST)', 'مهاجم (ST)'],
+      '4-4-2 B': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط دفاعي (CDM)', 'وسط أيمن (RM)', 'وسط أيسر (LM)', 'وسط هجومي (CAM)', 'مهاجم (ST)', 'مهاجم (ST)'],
+      '5-3-1-1': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط أيمن (CM)', 'وسط (CM)', 'وسط أيسر (CM)', 'وسط هجومي (CAM)', 'مهاجم (ST)'],
+      '5-3-2':   ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط أيمن (CM)', 'وسط (CM)', 'وسط أيسر (CM)', 'مهاجم (ST)', 'مهاجم (ST)'],
+      '5-2-3 A': ['حارس (GK)', 'ظهير أيمن (RB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'ظهير أيسر (LB)', 'وسط (CM)', 'وسط (CM)', 'جناح أيمن (RW)', 'مهاجم (ST)', 'جناح أيسر (LW)'],
+      '3-4-3 A': ['حارس (GK)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'وسط أيمن (RM)', 'وسط (CM)', 'وسط (CM)', 'وسط أيسر (LM)', 'جناح أيمن (RW)', 'مهاجم (ST)', 'جناح أيسر (LW)'],
+      '3-5-2':   ['حارس (GK)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'قلب دفاع (CB)', 'وسط أيمن (RM)', 'وسط دفاعي (CDM)', 'وسط هجومي (CAM)', 'وسط دفاعي (CDM)', 'وسط أيسر (LM)', 'مهاجم (ST)', 'مهاجم (ST)']
+    };
+
+    const PITCH_COORDS = {
+      '4-3-3 A': [{x:180,y:442,r:'GK',l:'gk'},{x:305,y:355,r:'RB',l:'def'},{x:225,y:365,r:'CB',l:'def'},{x:135,y:365,r:'CB',l:'def'},{x:55,y:355,r:'LB',l:'def'},{x:265,y:252,r:'CM',l:'mid'},{x:180,y:215,r:'CAM',l:'mid'},{x:95,y:252,r:'CM',l:'mid'},{x:295,y:115,r:'RW',l:'att'},{x:180,y:85,r:'ST',l:'att'},{x:65,y:115,r:'LW',l:'att'}],
+      '4-3-3 B': [{x:180,y:442,r:'GK',l:'gk'},{x:305,y:355,r:'RB',l:'def'},{x:225,y:365,r:'CB',l:'def'},{x:135,y:365,r:'CB',l:'def'},{x:55,y:355,r:'LB',l:'def'},{x:265,y:235,r:'CM',l:'mid'},{x:180,y:280,r:'CDM',l:'mid'},{x:95,y:235,r:'CM',l:'mid'},{x:295,y:115,r:'RW',l:'att'},{x:180,y:85,r:'ST',l:'att'},{x:65,y:115,r:'LW',l:'att'}],
+      '4-2-3-1': [{x:180,y:442,r:'GK',l:'gk'},{x:305,y:358,r:'RB',l:'def'},{x:225,y:368,r:'CB',l:'def'},{x:135,y:368,r:'CB',l:'def'},{x:55,y:358,r:'LB',l:'def'},{x:230,y:285,r:'CDM',l:'mid'},{x:130,y:285,r:'CDM',l:'mid'},{x:292,y:190,r:'RM',l:'mid'},{x:180,y:185,r:'CAM',l:'mid'},{x:68,y:190,r:'LM',l:'mid'},{x:180,y:88,r:'ST',l:'att'}],
+      '4-5-1':   [{x:180,y:442,r:'GK',l:'gk'},{x:305,y:360,r:'RB',l:'def'},{x:225,y:370,r:'CB',l:'def'},{x:135,y:370,r:'CB',l:'def'},{x:55,y:360,r:'LB',l:'def'},{x:305,y:230,r:'RM',l:'mid'},{x:235,y:245,r:'CM',l:'mid'},{x:180,y:282,r:'CDM',l:'mid'},{x:125,y:245,r:'CM',l:'mid'},{x:55,y:230,r:'LM',l:'mid'},{x:180,y:92,r:'ST',l:'att'}],
+      '4-4-2 A': [{x:180,y:442,r:'GK',l:'gk'},{x:305,y:355,r:'RB',l:'def'},{x:225,y:365,r:'CB',l:'def'},{x:135,y:365,r:'CB',l:'def'},{x:55,y:355,r:'LB',l:'def'},{x:300,y:230,r:'RM',l:'mid'},{x:220,y:248,r:'CM',l:'mid'},{x:140,y:248,r:'CM',l:'mid'},{x:60,y:230,r:'LM',l:'mid'},{x:230,y:102,r:'ST',l:'att'},{x:130,y:102,r:'ST',l:'att'}],
+      '4-4-2 B': [{x:180,y:442,r:'GK',l:'gk'},{x:305,y:355,r:'RB',l:'def'},{x:225,y:365,r:'CB',l:'def'},{x:135,y:365,r:'CB',l:'def'},{x:55,y:355,r:'LB',l:'def'},{x:180,y:288,r:'CDM',l:'mid'},{x:285,y:232,r:'RM',l:'mid'},{x:75,y:232,r:'LM',l:'mid'},{x:180,y:185,r:'CAM',l:'mid'},{x:230,y:98,r:'ST',l:'att'},{x:130,y:98,r:'ST',l:'att'}],
+      '5-3-1-1': [{x:180,y:442,r:'GK',l:'gk'},{x:312,y:348,r:'RB',l:'def'},{x:246,y:370,r:'CB',l:'def'},{x:180,y:376,r:'CB',l:'def'},{x:114,y:370,r:'CB',l:'def'},{x:48,y:348,r:'LB',l:'def'},{x:265,y:258,r:'CM',l:'mid'},{x:180,y:268,r:'CM',l:'mid'},{x:95,y:258,r:'CM',l:'mid'},{x:180,y:176,r:'CAM',l:'mid'},{x:180,y:92,r:'ST',l:'att'}],
+      '5-3-2':   [{x:180,y:442,r:'GK',l:'gk'},{x:312,y:348,r:'RB',l:'def'},{x:246,y:370,r:'CB',l:'def'},{x:180,y:376,r:'CB',l:'def'},{x:114,y:370,r:'CB',l:'def'},{x:48,y:348,r:'LB',l:'def'},{x:265,y:248,r:'CM',l:'mid'},{x:180,y:260,r:'CM',l:'mid'},{x:95,y:248,r:'CM',l:'mid'},{x:230,y:105,r:'ST',l:'att'},{x:130,y:105,r:'ST',l:'att'}],
+      '5-2-3 A': [{x:180,y:442,r:'GK',l:'gk'},{x:312,y:348,r:'RB',l:'def'},{x:246,y:370,r:'CB',l:'def'},{x:180,y:376,r:'CB',l:'def'},{x:114,y:370,r:'CB',l:'def'},{x:48,y:348,r:'LB',l:'def'},{x:235,y:252,r:'CM',l:'mid'},{x:125,y:252,r:'CM',l:'mid'},{x:292,y:118,r:'RW',l:'att'},{x:180,y:92,r:'ST',l:'att'},{x:68,y:118,r:'LW',l:'att'}],
+      '3-4-3 A': [{x:180,y:442,r:'GK',l:'gk'},{x:265,y:362,r:'CB',l:'def'},{x:180,y:370,r:'CB',l:'def'},{x:95,y:362,r:'CB',l:'def'},{x:300,y:235,r:'RM',l:'mid'},{x:220,y:248,r:'CM',l:'mid'},{x:140,y:248,r:'CM',l:'mid'},{x:60,y:235,r:'LM',l:'mid'},{x:292,y:115,r:'RW',l:'att'},{x:180,y:86,r:'ST',l:'att'},{x:68,y:115,r:'LW',l:'att'}],
+      '3-5-2':   [{x:180,y:442,r:'GK',l:'gk'},{x:265,y:362,r:'CB',l:'def'},{x:180,y:370,r:'CB',l:'def'},{x:95,y:362,r:'CB',l:'def'},{x:305,y:228,r:'RM',l:'mid'},{x:232,y:268,r:'CDM',l:'mid'},{x:180,y:202,r:'CAM',l:'mid'},{x:128,y:268,r:'CDM',l:'mid'},{x:55,y:228,r:'LM',l:'mid'},{x:230,y:102,r:'ST',l:'att'},{x:130,y:102,r:'ST',l:'att'}]
+    };
+
+    /* ==================== DEFAULT STATE ==================== */
+    function getDefaultMatchState() {
+      return {
+        myRating: 90,
+        myFormation: 'auto',
+        oppRating: 88,
+        oppFormation: '4-3-3 A',
+        oppStyle: 'unknown',
+        oppMarking: 'unknown',
+        oppOffside: 'unknown',
+        matchGoal: 'safe',
+        venue: 'home',
+        pitchLevel: '3',
+        referee: 'yellow',
+        myCamp: false,
+        oppCamp: false,
+        mySecret: false,
+        oppSecret: false,
+        myNatBonus: false,
+        oppNatBonus: false,
+        myNatMeta: '',
+        oppNatMeta: '',
+        myPlayersDetected: [],
+        oppPlayersDetected: [],
+        calc11Open: false,
+        calc11AutoSync: true,
+        calc11FormationMode: 'sync',
+        calc11Values: Array(11).fill('')
+      };
+    }
+
+    function getDefaultTradeState() {
+      return {
+        rating: 84,
+        value: 12.5,
+        buyPrice: '',
+        madness: false,
+        customMult: 2.5
+      };
+    }
+
+    let appState = {
+      activeTab: 'match',
+      match: getDefaultMatchState(),
+      trade: getDefaultTradeState()
+    };
+
+    let pinnedMatches = [];
+    let tacticStats = {};
+    let currentResult = null;
+    let oppFilesBuffer = { lineup: null, spy: null };
+
+    /* ==================== SAFE STORAGE HELPERS ==================== */
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        console.warn('localStorage save skipped:', e);
+      }
+    }
+
+    function saveAppState() {
+      safeSaveJSON(STORAGE_KEYS.STATE, appState);
+      const pill = document.getElementById('autosaveStatus');
+      if (pill) {
+        pill.textContent = '✅ محفوظ تلقائياً';
+        clearTimeout(window.__savePillTimer);
+        window.__savePillTimer = setTimeout(() => {
+          pill.textContent = '💾 حفظ تلقائي';
+        }, 1200);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ==================== TAB SWITCHING ==================== */
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      document.getElementById('tabMatch').classList.toggle('active', tab === 'match');
+      document.getElementById('tabTrade').classList.toggle('active', tab === 'trade');
+      document.getElementById('tabBtnMatch').classList.toggle('active', tab === 'match');
+      document.getElementById('tabBtnTrade').classList.toggle('active', tab === 'trade');
+      saveAppState();
+    }
+
+    /* ==================== PILL CONTROLS ==================== */
+    function setPill(field, val) {
+      appState.match[field] = val;
+      syncPillsUI();
+      saveAppState();
+      computeAndRenderMatch();
+    }
+
+    function syncPillsUI() {
+      const m = appState.match;
+      const map = {
+        goalGroup: m.matchGoal,
+        venueGroup: m.venue,
+        pitchGroup: String(m.pitchLevel),
+        refGroup: m.referee
+      };
+      Object.entries(map).forEach(([id, activeVal]) => {
+        const group = document.getElementById(id);
+        if (!group) return;
+        group.querySelectorAll('.pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === activeVal);
+        });
+      });
+      document.getElementById('pitchLevelWrap').classList.toggle('hidden', m.venue === 'neutral');
+    }
+
+    /* ==================== SYNC UI <-> STATE ==================== */
+    function hydrateUIFromState() {
+      const m = appState.match;
+      document.getElementById('myRating').value = m.myRating;
+      document.getElementById('myFormation').value = m.myFormation;
+      document.getElementById('oppRating').value = m.oppRating;
+      document.getElementById('oppFormation').value = m.oppFormation;
+      document.getElementById('oppStyle').value = m.oppStyle;
+      document.getElementById('oppMarking').value = m.oppMarking;
+      document.getElementById('oppOffside').value = m.oppOffside;
+
+      document.getElementById('myCamp').checked = !!m.myCamp;
+      document.getElementById('oppCamp').checked = !!m.oppCamp;
+      document.getElementById('mySecret').checked = !!m.mySecret;
+      document.getElementById('oppSecret').checked = !!m.oppSecret;
+      document.getElementById('myNatBonus').checked = !!m.myNatBonus;
+      document.getElementById('oppNatBonus').checked = !!m.oppNatBonus;
+
+      document.getElementById('myNatDesc').textContent = m.myNatMeta || '+3% تناغم وقوة خفية';
+      document.getElementById('oppNatDesc').textContent = m.oppNatMeta || '+3% تناغم وقوة خفية';
+
+      renderDetectedPlayersUI('my', m.myPlayersDetected, m.myNatMeta);
+      renderDetectedPlayersUI('opp', m.oppPlayersDetected, m.oppNatMeta);
+
+      document.getElementById('calc11AutoSync').checked = !!m.calc11AutoSync;
+      document.getElementById('calc11FormationMode').value = m.calc11FormationMode || 'sync';
+      document.getElementById('calc11Box').classList.toggle('hidden', !m.calc11Open);
+      render11Inputs();
+      update11Summary(false);
+
+      syncPillsUI();
+      updateBoostVisuals();
+
+      // Trade UI
+      const t = appState.trade;
+      document.getElementById('tradeRating').value = t.rating;
+      document.getElementById('tradeValue').value = t.value;
+      document.getElementById('tradeBuyPrice').value = t.buyPrice;
+      document.getElementById('tradeMadness').checked = !!t.madness;
+      document.getElementById('tradeCustomSlider').value = t.customMult;
+
+      // Active tab
+      const tab = appState.activeTab === 'trade' ? 'trade' : 'match';
+      document.getElementById('tabMatch').classList.toggle('active', tab === 'match');
+      document.getElementById('tabTrade').classList.toggle('active', tab === 'trade');
+      document.getElementById('tabBtnMatch').classList.toggle('active', tab === 'match');
+      document.getElementById('tabBtnTrade').classList.toggle('active', tab === 'trade');
+    }
+
+    function updateBoostVisuals() {
+      const pairs = [
+        ['lblMyCamp', 'myCamp'], ['lblMySecret', 'mySecret'], ['lblMyNat', 'myNatBonus'],
+        ['lblOppCamp', 'oppCamp'], ['lblOppSecret', 'oppSecret'], ['lblOppNat', 'oppNatBonus'],
+        ['lblTradeMadness', 'tradeMadness']
+      ];
+      pairs.forEach(([lblId, chkId]) => {
+        const lbl = document.getElementById(lblId);
+        const chk = document.getElementById(chkId);
+        if (lbl && chk) lbl.classList.toggle('on', chk.checked);
+      });
+    }
+
+    function onMyFormationChange() {
+      appState.match.myFormation = document.getElementById('myFormation').value;
+      if (appState.match.calc11FormationMode === 'sync') {
+        render11Inputs();
+      }
+      onMatchInputChange();
+    }
+
+    function onMatchInputChange() {
+      const m = appState.match;
+      m.myRating = clampNum(parseFloat(document.getElementById('myRating').value), 1, 150, 90);
+      m.myFormation = document.getElementById('myFormation').value;
+      m.oppRating = clampNum(parseFloat(document.getElementById('oppRating').value), 1, 150, 88);
+      m.oppFormation = document.getElementById('oppFormation').value;
+      m.oppStyle = document.getElementById('oppStyle').value;
+      m.oppMarking = document.getElementById('oppMarking').value;
+      m.oppOffside = document.getElementById('oppOffside').value;
+
+      m.myCamp = document.getElementById('myCamp').checked;
+      m.oppCamp = document.getElementById('oppCamp').checked;
+      m.mySecret = document.getElementById('mySecret').checked;
+      m.oppSecret = document.getElementById('oppSecret').checked;
+      m.myNatBonus = document.getElementById('myNatBonus').checked;
+      m.oppNatBonus = document.getElementById('oppNatBonus').checked;
+      m.calc11AutoSync = document.getElementById('calc11AutoSync').checked;
+      m.calc11FormationMode = document.getElementById('calc11FormationMode').value;
+
+      updateBoostVisuals();
+      saveAppState();
+      computeAndRenderMatch();
+    }
+
+    function clampNum(v, min, max, fallback) {
+      if (isNaN(v)) return fallback;
+      return Math.max(min, Math.min(max, v));
+    }
+
+    /* ==================== NEW MATCH RESET (DOES NOT TOUCH PINNED OR STATS) ==================== */
+    function resetNewMatch() {
+      appState.match = getDefaultMatchState();
+      oppFilesBuffer = { lineup: null, spy: null };
+      const oppL = document.getElementById('oppLineupLabel');
+      const oppS = document.getElementById('oppSpyLabel');
+      if (oppL) oppL.textContent = '1️⃣ تشكيلة الخصم';
+      if (oppS) oppS.textContent = '2️⃣ تقرير الجاسوس';
+      document.getElementById('myScreenshotStatus').textContent = 'يقرأ التقييم، الـ 11 لاعب، ويكشف بونص الجنسية (6+)';
+      document.getElementById('oppScreenshotStatus').textContent = 'ارفع صورة واحدة أو الصورتين معاً ثم اضغط تحليل';
+      document.getElementById('myScreenshotInput').value = '';
+      document.getElementById('oppLineupFile').value = '';
+      document.getElementById('oppSpyFile').value = '';
+
+      hydrateUIFromState();
+      saveAppState();
+      computeAndRenderMatch();
+      showToast('🔄 تم تصفير مدخلات الماتش الحالي (الإحصائيات والماتشات المتثبتة محفوظة)');
+    }
+
+    /* ==================== 11-PLAYER CALCULATOR ==================== */
+    function toggle11Calc() {
+      appState.match.calc11Open = !appState.match.calc11Open;
+      document.getElementById('calc11Box').classList.toggle('hidden', !appState.match.calc11Open);
+      saveAppState();
+    }
+
+    function getActive11Labels() {
+      const mode = appState.match.calc11FormationMode || 'sync';
+      if (mode === 'generic') {
+        return Array.from({ length: 11 }, (_, i) => `لاعب ${i + 1}`);
+      }
+      const target = mode === 'sync'
+        ? (appState.match.myFormation !== 'auto' ? appState.match.myFormation : (currentResult ? currentResult.formation : '4-3-3 A'))
+        : mode;
+      return FORMATION_LABELS[target] || FORMATION_LABELS['4-3-3 A'];
+    }
+
+    function render11Inputs() {
+      const grid = document.getElementById('calc11Grid');
+      const labels = getActive11Labels();
+      const vals = appState.match.calc11Values || Array(11).fill('');
+      grid.innerHTML = labels.map((lbl, idx) => `
+        <div class="player-cell">
+          <label for="p11_${idx}">${escapeHtml(lbl)}</label>
+          <input type="number" id="p11_${idx}" min="1" max="150" placeholder="—" value="${escapeHtml(vals[idx] ?? '')}" oninput="on11CellInput(${idx}, this.value)" />
+        </div>
+      `).join('');
+    }
+
+    function on11CellInput(idx, val) {
+      if (!Array.isArray(appState.match.calc11Values) || appState.match.calc11Values.length !== 11) {
+        appState.match.calc11Values = Array(11).fill('');
+      }
+      appState.match.calc11Values[idx] = val;
+      update11Summary(true);
+      saveAppState();
+    }
+
+    function update11Summary(allowSync) {
+      const nums = (appState.match.calc11Values || [])
+        .map(v => parseFloat(v))
+        .filter(v => !isNaN(v) && v > 0 && v <= 150);
+      document.getElementById('calc11Count').textContent = nums.length;
+      if (nums.length === 0) {
+        document.getElementById('calc11Avg').textContent = '—';
+        return null;
+      }
+      const avg = +(nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1);
+      document.getElementById('calc11Avg').textContent = avg;
+      if (allowSync && appState.match.calc11AutoSync) {
+        appState.match.myRating = avg;
+        document.getElementById('myRating').value = avg;
+        computeAndRenderMatch();
+      }
+      return avg;
+    }
+
+    function push11AvgToRating() {
+      const avg = update11Summary(false);
+      if (avg === null) {
+        showToast('أدخل تقييم لاعب واحد على الأقل أولاً');
+        return;
+      }
+      appState.match.myRating = avg;
+      document.getElementById('myRating').value = avg;
+      saveAppState();
+      computeAndRenderMatch();
+      showToast(`✅ تم اعتماد متوسط التشكيلة (${avg})`);
+    }
+
+    function applyQuick11() {
+      const raw = document.getElementById('calc11QuickInput').value;
+      const nums = raw.match(/\d+(\.\d+)?/g) || [];
+      if (!nums.length) {
+        showToast('اكتب الأرقام مفصولة بمسافة أو فاصلة');
+        return;
+      }
+      appState.match.calc11Values = Array(11).fill('');
+      nums.slice(0, 11).forEach((n, i) => { appState.match.calc11Values[i] = n; });
+      render11Inputs();
+      update11Summary(true);
+      saveAppState();
+      showToast(`✅ تم تعبئة ${Math.min(nums.length, 11)} لاعب`);
+    }
+
+    function clear11Calc() {
+      appState.match.calc11Values = Array(11).fill('');
+      document.getElementById('calc11QuickInput').value = '';
+      render11Inputs();
+      update11Summary(false);
+      saveAppState();
+    }
+
+    /* ==================== TACTICS ENGINE ==================== */
+    function getSliderLabel(type, val) {
+      if (type === 'pressing') {
+        if (val <= 29) return 'تراجع';
+        if (val <= 49) return 'تغطية دفاعية';
+        if (val <= 69) return 'متوازن';
+        if (val <= 84) return 'الضغط على الخصم';
+        return 'ضغط عالي جداً';
+      }
+      if (type === 'style') {
+        if (val <= 25) return 'ركن الحافلة';
+        if (val <= 44) return 'دفاعي';
+        if (val <= 64) return 'متوازن';
+        if (val <= 82) return 'هجومي';
+        return 'الهجوم الكاسح';
+      }
+      // tempo
+      if (val <= 29) return 'اللعب البطيء';
+      if (val <= 49) return 'التحكم بالكرة';
+      if (val <= 69) return 'التمرير السريع';
+      if (val <= 84) return 'اللعب السريع';
+      return 'تمرير من لمسة واحدة';
+    }
+
+    function getTacklingByReferee(ref, goal) {
+      const map = {
+        green:  { name: 'متهور', reason: 'الحكم أخضر متساهل جداً — استغل قطع الكرة القوي.' },
+        blue:   { name: 'عنيف', reason: 'الحكم أزرق هادئ — «عنيف» مثالي بدون مخاطرة طرد.' },
+        yellow: { name: goal === 'safe' ? 'عادي' : 'عنيف', reason: goal === 'safe' ? 'الحكم أصفر — «عادي» أضمن لتفادي الإنذارات والطرد.' : 'الحكم أصفر — «عنيف» يعطيك افتكاك أقوى مع مخاطرة بسيطة.' },
+        orange: { name: 'عادي', reason: 'الحكم برتقالي صارم — التزم بـ «عادي» لتفادي الطرد.' },
+        red:    { name: 'حذر', reason: 'الحكم أحمر شديد جداً — «حذر» ضروري لحماية فريقك من الطرد.' }
+      };
+      return map[ref] || map.yellow;
+    }
+
+    function getBaseProfile(formation, diff, goal) {
+      const profiles = {
+        '4-3-3 A': { style: 'اللعب على الأجناب', att: 'الهجوم فقط', mid: 'البقاء في محله', def: 'الدفاع في الخلف', p: 68, s: 70, t: 69, marking: 'دفاع منطقة', offside: 'لا' },
+        '4-3-3 B': { style: 'اللعب على الأجناب', att: 'الهجوم فقط', mid: 'البقاء في محله', def: 'الدفاع في الخلف', p: 64, s: 67, t: 66, marking: 'دفاع منطقة', offside: 'لا' },
+        '4-2-3-1': { style: 'التسديد عن بعد', att: 'الهجوم فقط', mid: 'حماية خط الدفاع', def: 'الدفاع في الخلف', p: 58, s: 44, t: 62, marking: 'دفاع منطقة', offside: 'لا' },
+        '4-5-1':   { style: 'التسديد عن بعد', att: 'الهجوم فقط', mid: 'حماية خط الدفاع', def: 'الدفاع في الخلف', p: 54, s: 42, t: 60, marking: 'دفاع منطقة', offside: 'لا' },
+        '4-4-2 A': { style: 'اللعب على الأجناب', att: 'الهجوم فقط', mid: 'البقاء في محله', def: 'الدفاع في الخلف', p: 65, s: 65, t: 66, marking: 'دفاع منطقة', offside: 'لا' },
+        '4-4-2 B': { style: 'التمريرات', att: 'الهجوم فقط', mid: 'البقاء في محله', def: 'الدفاع في الخلف', p: 66, s: 66, t: 68, marking: 'دفاع منطقة', offside: 'لا' },
+        '5-3-1-1': { style: 'الهجمات المرتدة', att: 'الهجوم فقط', mid: 'حماية خط الدفاع', def: 'الدفاع في الخلف', p: 36, s: 32, t: 66, marking: 'دفاع منطقة', offside: 'لا' },
+        '5-3-2':   { style: 'الهجمات المرتدة', att: 'الهجوم فقط', mid: 'حماية خط الدفاع', def: 'الدفاع في الخلف', p: 38, s: 35, t: 68, marking: 'دفاع منطقة', offside: 'لا' },
+        '5-2-3 A': { style: 'الهجمات المرتدة', att: 'الهجوم فقط', mid: 'حماية خط الدفاع', def: 'الدفاع في الخلف', p: 42, s: 38, t: 70, marking: 'دفاع منطقة', offside: 'لا' },
+        '3-4-3 A': { style: 'اللعب على الأجناب', att: 'الهجوم فقط', mid: 'البقاء في محله', def: 'الدفاع في الخلف', p: 72, s: 74, t: 72, marking: 'دفاع منطقة', offside: 'نعم' },
+        '3-5-2':   { style: 'التمريرات', att: 'الهجوم فقط', mid: 'البقاء في محله', def: 'الدفاع في الخلف', p: 64, s: 62, t: 68, marking: 'دفاع منطقة', offside: 'لا' }
+      };
+      const base = Object.assign({}, profiles[formation] || profiles['4-3-3 B']);
+
+      // Adjust by match goal
+      if (goal === 'safe') {
+        base.p = Math.max(28, base.p - 5);
+        base.s = Math.max(26, base.s - 6);
+        base.t = Math.max(48, base.t - 3);
+        if (['4-3-3 A', '4-3-3 B', '4-4-2 A', '4-4-2 B'].includes(formation) && diff < 6) {
+          base.att = 'مساندة خط الوسط';
+        }
+        base.offside = 'لا';
+      } else if (goal === 'score') {
+        base.p = Math.min(82, base.p + 7);
+        base.s = Math.min(82, base.s + 8);
+        base.t = Math.min(80, base.t + 6);
+        if (diff >= 8 && ['4-3-3 A', '4-3-3 B', '3-4-3 A'].includes(formation)) {
+          base.mid = 'مساندة الهجوم';
+        }
+      }
+
+      // Fine-tune by power difference
+      if (diff <= -8) {
+        base.p = Math.max(25, base.p - 6);
+        base.s = Math.max(25, base.s - 7);
+      } else if (diff >= 10 && goal !== 'safe') {
+        base.p = Math.min(84, base.p + 4);
+        base.s = Math.min(84, base.s + 4);
+      }
+
+      return base;
+    }
+
+    function recommendFormations(oppForm, diff, goal) {
+      // Strong advantage
+      if (diff >= 6) {
+        if (['5-3-1-1', '5-3-2', '6-3-1', '4-5-1'].includes(oppForm)) {
+          return goal === 'safe' ? ['4-3-3 B', '4-4-2 B'] : ['4-3-3 A', '3-4-3 A'];
+        }
+        if (['4-3-3 A', '4-3-3 B'].includes(oppForm)) {
+          return goal === 'safe' ? ['4-3-3 B', '4-2-3-1'] : ['4-3-3 A', '4-4-2 B'];
+        }
+        return goal === 'safe' ? ['4-3-3 B', '4-2-3-1'] : ['4-3-3 A', '4-3-3 B'];
+      }
+      // Slight advantage or balanced (-3 to +6)
+      if (diff >= -3) {
+        if (['4-3-3 A', '4-3-3 B', '3-4-3 A'].includes(oppForm)) {
+          return goal === 'score' ? ['4-3-3 B', '4-4-2 B'] : ['4-2-3-1', '4-5-1'];
+        }
+        if (['4-2-3-1', '4-5-1'].includes(oppForm)) {
+          return goal === 'safe' ? ['4-4-2 B', '4-2-3-1'] : ['4-3-3 B', '4-4-2 B'];
+        }
+        if (['4-4-2 A', '4-4-2 B'].includes(oppForm)) {
+          return goal === 'safe' ? ['4-5-1', '4-2-3-1'] : ['4-3-3 B', '4-2-3-1'];
+        }
+        if (['5-3-1-1', '5-3-2', '5-2-3 A', '6-3-1'].includes(oppForm)) {
+          return ['4-3-3 B', '4-4-2 B'];
+        }
+        return ['4-2-3-1', '4-3-3 B'];
+      }
+      // Underdog (-3 to -9)
+      if (diff >= -9) {
+        if (['4-3-3 A', '4-3-3 B', '3-4-3 A'].includes(oppForm)) {
+          return ['4-5-1', '5-3-1-1'];
+        }
+        return ['5-3-1-1', '4-5-1'];
+      }
+      // Heavy underdog (< -9)
+      return ['5-3-1-1', '5-3-2'];
+    }
+
+    function evaluateCompatibility(chosen, recommended, diff) {
+      if (chosen === recommended[0]) return { label: 'مثالية ضد الخصم', cls: 'badge-green' };
+      if (chosen === recommended[1]) return { label: 'مناسبة جداً', cls: 'badge-blue' };
+      const aggressive = ['4-3-3 A', '3-4-3 A', '4-4-2 A', '3-5-2'];
+      if (diff <= -5 && aggressive.includes(chosen)) {
+        return { label: '⚠️ فيها مخاطرة (الخصم أقوى)', cls: 'badge-danger' };
+      }
+      return { label: 'تشكيلة مقبولة', cls: 'badge-warn' };
+    }
+
+    function computeEffectivePower() {
+      const m = appState.match;
+      const pitchBonusPct = [0, 2, 4, 6][parseInt(m.pitchLevel, 10) || 0] || 0;
+      const homeBasePct = 2; // small natural home edge
+
+      const myParts = [`أساسي ${m.myRating}`];
+      const oppParts = [`أساسي ${m.oppRating}`];
+
+      let myEff = m.myRating;
+      let oppEff = m.oppRating;
+
+      if (m.venue === 'home') {
+        const homeAdd = +(m.myRating * ((homeBasePct + pitchBonusPct) / 100)).toFixed(1);
+        myEff += homeAdd;
+        myParts.push(`الأرض/الملعب +${homeAdd}`);
+      } else if (m.venue === 'away') {
+        const oppHomeAdd = +(m.oppRating * ((homeBasePct + pitchBonusPct) / 100)).toFixed(1);
+        oppEff += oppHomeAdd;
+        oppParts.push(`الأرض/الملعب +${oppHomeAdd}`);
+      }
+
+      if (m.myNatBonus) {
+        const add = +(m.myRating * 0.03).toFixed(1);
+        myEff += add;
+        myParts.push(`جنسية +${add}`);
+      }
+      if (m.oppNatBonus) {
+        const add = +(m.oppRating * 0.03).toFixed(1);
+        oppEff += add;
+        oppParts.push(`جنسية +${add}`);
+      }
+
+      if (m.mySecret) {
+        const add = +(m.myRating * 0.02).toFixed(1);
+        myEff += add;
+        myParts.push(`سري +${add}`);
+      }
+      if (m.oppSecret) {
+        const add = +(m.oppRating * 0.02).toFixed(1);
+        oppEff += add;
+        oppParts.push(`سري +${add}`);
+      }
+
+      if (m.myCamp) {
+        const add = +(m.myRating * 0.115).toFixed(1);
+        myEff += add;
+        myParts.push(`معسكر +${add}`);
+      }
+      if (m.oppCamp) {
+        const add = +(m.oppRating * 0.115).toFixed(1);
+        oppEff += add;
+        oppParts.push(`معسكر +${add}`);
+      }
+
+      return {
+        myEff: +myEff.toFixed(1),
+        oppEff: +oppEff.toFixed(1),
+        diff: +(myEff - oppEff).toFixed(1),
+        myBreakdown: myParts.join(' • '),
+        oppBreakdown: oppParts.join(' • ')
+      };
+    }
+
+    function getMatchupKey(myForm, playStyle, oppForm) {
+      return `${myForm}|${playStyle}|${oppForm}`;
+    }
+
+    function getMatchupStats(myForm, playStyle, oppForm) {
+      const key = getMatchupKey(myForm, playStyle, oppForm);
+      const records = (tacticStats[key] || []).slice(-10);
+      const total = records.length;
+      if (total === 0) return { total: 0, successRate: null, avgDiff: null, wins: 0, draws: 0, losses: 0 };
+
+      let wins = 0, draws = 0, losses = 0, diffSum = 0;
+      records.forEach(r => {
+        if (r.outcome === 'W') wins++;
+        else if (r.outcome === 'D') draws++;
+        else losses++;
+        diffSum += Number(r.diff) || 0;
+      });
+
+      const successRate = Math.round(((wins + draws * 0.5) / total) * 100);
+      const avgDiff = +(diffSum / total).toFixed(1);
+      return { total, successRate, avgDiff, wins, draws, losses };
+    }
+
+    function computeAndRenderMatch() {
+      const m = appState.match;
+      const pwr = computeEffectivePower();
+
+      // Power bar UI
+      document.getElementById('effMyPower').textContent = pwr.myEff;
+      document.getElementById('effOppPower').textContent = pwr.oppEff;
+      const totalPwr = Math.max(1, pwr.myEff + pwr.oppEff);
+      const myPct = Math.max(15, Math.min(85, Math.round((pwr.myEff / totalPwr) * 100)));
+      document.getElementById('powerFillMy').style.width = `${myPct}%`;
+      document.getElementById('powerFillOpp').style.width = `${100 - myPct}%`;
+      document.getElementById('myPowerBreakdown').textContent = `🟢 ${pwr.myBreakdown}`;
+      document.getElementById('oppPowerBreakdown').textContent = `🔴 ${pwr.oppBreakdown}`;
+
+      const diffBadge = document.getElementById('powerDiffBadge');
+      if (pwr.diff >= 5) {
+        diffBadge.textContent = `أفضلية لك (+${pwr.diff})`;
+        diffBadge.className = 'badge badge-green';
+      } else if (pwr.diff <= -5) {
+        diffBadge.textContent = `الخصم أقوى (${pwr.diff})`;
+        diffBadge.className = 'badge badge-danger';
+      } else {
+        diffBadge.textContent = `متكافئ (${pwr.diff >= 0 ? '+' : ''}${pwr.diff})`;
+        diffBadge.className = 'badge badge-warn';
+      }
+
+      // Formation recommendation
+      const rec = recommendFormations(m.oppFormation, pwr.diff, m.matchGoal);
+      const chosenForm = m.myFormation === 'auto' ? rec[0] : m.myFormation;
+      const altForm = chosenForm === rec[0] ? rec[1] : rec[0];
+      const profile = getBaseProfile(chosenForm, pwr.diff, m.matchGoal);
+      const tackling = getTacklingByReferee(m.referee, m.matchGoal);
+      const compat = m.myFormation === 'auto'
+        ? { label: 'مُقترح تلقائياً للأمان', cls: 'badge-green' }
+        : evaluateCompatibility(chosenForm, rec, pwr.diff);
+
+      // Marking & Offside reasoning
+      const defendersCount = parseInt(chosenForm.split('-')[0], 10) || 4;
+      const oppAttackersCount = parseInt(m.oppFormation.split('-').slice(-1)[0], 10) || 2;
+      let marking = profile.marking;
+      let markingReason = 'الأفضل والأكثر استقراراً لتغطية المساحات وحماية العمق.';
+      if (defendersCount === 3 && oppAttackersCount <= 2 && pwr.diff >= 4) {
+        marking = 'رقابة رجل لرجل';
+        markingReason = 'لديك 3 مدافعين أمام هجوم محدود للخصم — رجل لرجل يخنق مهاجميه.';
+      }
+      let offside = profile.offside;
+      let offsideReason = 'مُلغاة لتجنب الانفرادات والمرتدات القاتلة في ظهر الدفاع.';
+      if (offside === 'نعم') {
+        offsideReason = 'مفعّلة لأن دفاعك من 3 لاعبين مع ضغط عالٍ ومتقدم.';
+      }
+
+      currentResult = {
+        formation: chosenForm,
+        altFormation: altForm,
+        playStyle: profile.style,
+        attack: profile.att,
+        midfield: profile.mid,
+        defense: profile.def,
+        marking,
+        markingReason,
+        offside,
+        offsideReason,
+        tackling: tackling.name,
+        tacklingReason: tackling.reason,
+        pressing: profile.p,
+        styleVal: profile.s,
+        tempo: profile.t,
+        diff: pwr.diff
+      };
+
+      // Update Hero UI
+      document.getElementById('resFormation').textContent = chosenForm;
+      document.getElementById('resStyle').textContent = `أسلوب اللعب: ${profile.style}`;
+      document.getElementById('altFormationBtn').textContent = `تبديل إلى ${altForm}`;
+
+      // Confidence Badge (from last 10 recorded matches for this exact matchup)
+      const stats = getMatchupStats(chosenForm, profile.style, m.oppFormation);
+      const badges = [];
+      badges.push(`<span class="badge ${compat.cls}">${compat.label}</span>`);
+
+      if (stats.total > 0) {
+        const rateCls = stats.successRate >= 65 ? 'badge-green' : (stats.successRate >= 50 ? 'badge-warn' : 'badge-danger');
+        const diffSign = stats.avgDiff > 0 ? '+' : '';
+        badges.push(`<span class="badge ${rateCls}">📈 نجاحك بيه: ${stats.successRate}% من ${stats.total} ${stats.total === 1 ? 'ماتش' : 'ماتشات'}</span>`);
+        badges.push(`<span class="badge badge-blue">⚽ متوسط الأهداف: ${diffSign}${stats.avgDiff}</span>`);
+      } else {
+        badges.push(`<span class="badge badge-muted">🆕 لم يُجرّب بعد</span>`);
+      }
+      document.getElementById('resBadgesRow').innerHTML = badges.join('');
+
+      // Smart Alerts
+      const alerts = [];
+      if (stats.total >= 3 && stats.successRate < 50) {
+        alerts.push(`
+          <div class="alert-box alert-danger">
+            <span>⚠️ تنبيه ذكي: التكتيك ده (<strong>${chosenForm} — ${profile.style}</strong>) ضد <strong>${m.oppFormation}</strong> نتايجه ضعيفة معاك مؤخراً (${stats.successRate}% من آخر ${stats.total} ماتشات). يُنصح بتجربة المضاد البديل <strong>${altForm}</strong>.</span>
+            <button class="btn btn-warn btn-sm" onclick="applyAltFormation()">تطبيق ${altForm} الآن</button>
+          </div>
+        `);
+      }
+      if (m.matchGoal === 'score' && pwr.diff < 3) {
+        alerts.push(`<div class="alert-box alert-warn"><span>⚠️ اخترت «فرق أهداف» ضد خصم قريب منك أو أقوى؛ ده بيرفع مخاطرة المرتدات. لو عاوز الـ 3 نقط بأمان ارجع لـ «فوز مضمون».</span></div>`);
+      }
+      if (m.oppSecret) {
+        alerts.push(`<div class="alert-box alert-warn"><span>🕶️ الخصم مفعّل «تدريب سري» (+2% قوة وحجب بيانات): خليك حذر وتوقّع إنه يغيّر خطته أو يفعّل معسكر تدريب قبل الماتش.</span></div>`);
+      }
+      if (m.oppOffside === 'نعم') {
+        alerts.push(`<div class="alert-box alert-info"><span>🚩 الخصم مفعّل «مصيدة التسلل»: استغلها بالتمرير السريع أو اللعب على الأجناب بكرات خلف الدفاع، وتأكد إن مهاجميك تقييمهم عالي.</span></div>`);
+      }
+      if (m.oppMarking === 'رقابة رجل لرجل') {
+        alerts.push(`<div class="alert-box alert-info"><span>🎯 الخصم بيلعب «رقابة رجل لرجل»: دي بتسيب مساحات كبيرة لو لعيبتك أقوى — «اللعب على الأجناب» أو «التمريرات» هيفكك دفاعه بسهولة.</span></div>`);
+      }
+      document.getElementById('resAlertsWrap').innerHTML = alerts.join('');
+
+      // Lines, Defense, Sliders
+      document.getElementById('resAttack').textContent = profile.att;
+      document.getElementById('resMidfield').textContent = profile.mid;
+      document.getElementById('resDefense').textContent = profile.def;
+
+      document.getElementById('resMarking').textContent = marking;
+      document.getElementById('resMarkingReason').textContent = markingReason;
+      document.getElementById('resOffside').textContent = offside;
+      document.getElementById('resOffsideReason').textContent = offsideReason;
+      document.getElementById('resTackling').textContent = tackling.name;
+      document.getElementById('resTacklingReason').textContent = tackling.reason;
+
+      document.getElementById('resPressingVal').textContent = `${profile.p} — ${getSliderLabel('pressing', profile.p)}`;
+      document.getElementById('resPressingBar').style.width = `${profile.p}%`;
+      document.getElementById('resStyleSliderVal').textContent = `${profile.s} — ${getSliderLabel('style', profile.s)}`;
+      document.getElementById('resStyleSliderBar').style.width = `${profile.s}%`;
+      document.getElementById('resTempoVal').textContent = `${profile.t} — ${getSliderLabel('tempo', profile.t)}`;
+      document.getElementById('resTempoBar').style.width = `${profile.t}%`;
+
+      renderPitchSVG(chosenForm, profile.att, profile.mid, profile.def);
+    }
+
+    function applyAltFormation() {
+      if (!currentResult) return;
+      appState.match.myFormation = currentResult.altFormation;
+      document.getElementById('myFormation').value = currentResult.altFormation;
+      if (appState.match.calc11FormationMode === 'sync') render11Inputs();
+      saveAppState();
+      computeAndRenderMatch();
+      showToast(`✅ تم التبديل إلى ${currentResult.formation}`);
+    }
+
+    function renderPitchSVG(formation, attRole, midRole, defRole) {
+      const svg = document.getElementById('pitchSvg');
+      const players = PITCH_COORDS[formation] || PITCH_COORDS['4-3-3 A'];
+
+      const getArrowDir = (line) => {
+        if (line === 'att') return attRole === 'مساندة خط الوسط' || attRole === 'العودة للدفاع' ? 'down' : 'up';
+        if (line === 'mid') return midRole === 'مساندة الهجوم' ? 'up' : (midRole === 'حماية خط الدفاع' ? 'down' : 'none');
+        if (line === 'def') return defRole === 'مهاجمة الظهيرين' || defRole === 'مساندة خط الوسط' ? 'up' : 'none';
+        return 'none';
+      };
+
+      const nodes = players.map(p => {
+        const fill = p.l === 'gk' ? '#f59e0b' : (p.l === 'def' ? '#38bdf8' : (p.l === 'mid' ? '#10b981' : '#f43f5e'));
+        const dir = getArrowDir(p.l);
+        let arrow = '';
+        if (dir === 'up') {
+          arrow = `<line x1="${p.x}" y1="${p.y - 18}" x2="${p.x}" y2="${p.y - 34}" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"/><polygon points="${p.x},${p.y - 38} ${p.x - 4},${p.y - 31} ${p.x + 4},${p.y - 31}" fill="rgba(255,255,255,0.75)"/>`;
+        } else if (dir === 'down') {
+          arrow = `<line x1="${p.x}" y1="${p.y + 18}" x2="${p.x}" y2="${p.y + 34}" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"/><polygon points="${p.x},${p.y + 38} ${p.x - 4},${p.y + 31} ${p.x + 4},${p.y + 31}" fill="rgba(255,255,255,0.75)"/>`;
+        }
+        return `
+          ${arrow}
+          <circle cx="${p.x}" cy="${p.y}" r="16" fill="${fill}" stroke="#06121f" stroke-width="2.5"/>
+          <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#06121f" font-size="9.5" font-weight="900" font-family="Cairo, sans-serif">${p.r}</text>
+        `;
+      }).join('');
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="360" height="480" rx="12" fill="#0f3d26"/>
+        <rect x="0" y="0" width="360" height="60" fill="rgba(255,255,255,0.03)"/>
+        <rect x="0" y="120" width="360" height="60" fill="rgba(255,255,255,0.03)"/>
+        <rect x="0" y="240" width="360" height="60" fill="rgba(255,255,255,0.03)"/>
+        <rect x="0" y="360" width="360" height="60" fill="rgba(255,255,255,0.03)"/>
+        <rect x="14" y="14" width="332" height="452" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <line x1="14" y1="240" x2="346" y2="240" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <circle cx="180" cy="240" r="42" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <circle cx="180" cy="240" r="3" fill="rgba(255,255,255,0.6)"/>
+        <rect x="92" y="14" width="176" height="64" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <rect x="92" y="402" width="176" height="64" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        ${nodes}
+      `;
+    }
+
+    function copyTacticText() {
+      if (!currentResult) return;
+      const r = currentResult;
+      const txt = [
+        `⚽ تكتيك المدرب الأفضل (OSM)`,
+        `• التشكيلة: ${r.formation} (بديل: ${r.altFormation})`,
+        `• أسلوب اللعب: ${r.playStyle}`,
+        `• الهجوم: ${r.attack} | الوسط: ${r.midfield} | الدفاع: ${r.defense}`,
+        `• الرقابة: ${r.marking} | مصيدة التسلل: ${r.offside}`,
+        `• قطع الكرة: ${r.tackling}`,
+        `• الضغط: ${r.pressing} | العقلية: ${r.styleVal} | إيقاع اللعب: ${r.tempo}`
+      ].join('\n');
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast('📋 تم نسخ التكتيك بالكامل!'))
+        .catch(() => showToast('تعذر النسخ التلقائي'));
+    }
+
+    /* ==================== PINNED MATCHES & STATS (LAST 10) ==================== */
+    function pinCurrentMatch() {
+      if (!currentResult) return;
+      const item = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        myFormation: currentResult.formation,
+        playStyle: currentResult.playStyle,
+        oppFormation: appState.match.oppFormation,
+        pinnedAt: new Date().toISOString()
+      };
+      pinnedMatches.push(item);
+      safeSaveJSON(STORAGE_KEYS.PINNED, pinnedMatches);
+      renderPinnedMatches();
+      showToast(`📌 تم تثبيت المواجهة (${item.myFormation} ضد ${item.oppFormation})`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPinnedMatches() {
+      const sec = document.getElementById('pinnedMatchesSection');
+      const list = document.getElementById('pinnedMatchesList');
+      const cnt = document.getElementById('pinnedCount');
+      cnt.textContent = pinnedMatches.length;
+
+      if (!pinnedMatches.length) {
+        sec.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      sec.classList.remove('hidden');
+      list.innerHTML = pinnedMatches.map(item => `
+        <div class="pinned-card" id="pinCard_${item.id}">
+          <div class="pinned-matchup">
+            <span class="pinned-title">🟢 ${escapeHtml(item.myFormation)} &nbsp;ضد&nbsp; 🔴 ${escapeHtml(item.oppFormation)}</span>
+            <span class="pinned-style">${escapeHtml(item.playStyle)}</span>
+          </div>
+          <div class="pinned-controls">
+            <div class="score-pair">
+              <input type="number" id="pinMy_${item.id}" min="0" max="25" placeholder="أهدافي" aria-label="أهدافي" />
+              <span class="score-sep">:</span>
+              <input type="number" id="pinOpp_${item.id}" min="0" max="25" placeholder="أهداف الخصم" aria-label="أهداف الخصم" />
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="savePinnedResult('${item.id}')">✅ حفظ النتيجة</button>
+            <button class="btn btn-danger btn-sm" onclick="cancelPinnedMatch('${item.id}')">إلغاء</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function savePinnedResult(id) {
+      const idx = pinnedMatches.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = pinnedMatches[idx];
+
+      const myVal = document.getElementById(`pinMy_${id}`).value;
+      const oppVal = document.getElementById(`pinOpp_${id}`).value;
+      if (myVal === '' || oppVal === '') {
+        showToast('اكتب أهدافك وأهداف الخصم أولاً');
+        return;
+      }
+
+      const myGoals = Math.max(0, parseInt(myVal, 10) || 0);
+      const oppGoals = Math.max(0, parseInt(oppVal, 10) || 0);
+      const diff = myGoals - oppGoals;
+      const outcome = diff > 0 ? 'W' : (diff === 0 ? 'D' : 'L');
+
+      const key = getMatchupKey(item.myFormation, item.playStyle, item.oppFormation);
+      if (!Array.isArray(tacticStats[key])) tacticStats[key] = [];
+      tacticStats[key].push({ myGoals, oppGoals, diff, outcome, ts: Date.now() });
+      if (tacticStats[key].length > 10) {
+        tacticStats[key] = tacticStats[key].slice(-10);
+      }
+
+      pinnedMatches.splice(idx, 1);
+      safeSaveJSON(STORAGE_KEYS.STATS, tacticStats);
+      safeSaveJSON(STORAGE_KEYS.PINNED, pinnedMatches);
+
+      renderPinnedMatches();
+      computeAndRenderMatch();
+
+      const label = outcome === 'W' ? 'فوز 🎉' : (outcome === 'D' ? 'تعادل 🤝' : 'خسارة');
+      showToast(`✅ تم حفظ النتيجة (${myGoals}-${oppGoals} • ${label}) وتحديث الإحصائيات`);
+    }
+
+    function cancelPinnedMatch(id) {
+      pinnedMatches = pinnedMatches.filter(x => x.id !== id);
+      safeSaveJSON(STORAGE_KEYS.PINNED, pinnedMatches);
+      renderPinnedMatches();
+      showToast('تم إلغاء تثبيت الماتش');
+    }
+
+    /* ==================== TRADE CALCULATOR ==================== */
+    function getSuggestedMultiplier(rating, madness) {
+      if (madness) return 2.5;
+      if (rating < 85) return 2.5;
+      if (rating <= 94) return 2.1;
+      return 1.7;
+    }
+
+    function estimateSellHours(rating, sellPrice, mult, madness) {
+      if (madness) {
+        if (sellPrice <= 25) return { minH: 2, maxH: 6, badge: '🟢 صاروخي (إيفنت)', cls: 'badge-green' };
+        if (sellPrice <= 60) return { minH: 4, maxH: 12, badge: '🟢 سريع جداً (إيفنت)', cls: 'badge-green' };
+        return { minH: 8, maxH: 24, badge: '🟡 جيد (إيفنت)', cls: 'badge-warn' };
+      }
+
+      let baseMin = 4, baseMax = 12;
+      if (sellPrice <= 18) { baseMin = 2; baseMax = 8; }
+      else if (sellPrice <= 32) { baseMin = 6; baseMax = 16; }
+      else if (sellPrice <= 50) { baseMin = 12; baseMax = 28; }
+      else if (sellPrice <= 75) { baseMin = 22; baseMax = 48; }
+      else { baseMin = 36; baseMax = 72; }
+
+      // Multiplier penalty above suggested
+      const sug = getSuggestedMultiplier(rating, false);
+      const extra = Math.max(0, mult - sug);
+      const factor = 1 + (extra * 1.45);
+      const minH = Math.round(baseMin * factor);
+      const maxH = Math.round(baseMax * factor);
+
+      let badge = '🟢 صاروخي', cls = 'badge-green';
+      if (maxH > 60) { badge = '🔴 هيركن في القائمة'; cls = 'badge-danger'; }
+      else if (maxH > 34) { badge = '🟠 بطيء شوية'; cls = 'badge-warn'; }
+      else if (maxH > 16) { badge = '🟡 متوسط'; cls = 'badge-blue'; }
+
+      return { minH, maxH, badge, cls };
+    }
+
+    function formatEtaRange(minH, maxH) {
+      const fmt = (h) => h < 24 ? `${h} ساعة` : `${+(h / 24).toFixed(1)} يوم`;
+      return `${fmt(minH)} إلى ${fmt(maxH)}`;
+    }
+
+    function onTradeInputChange(syncMultToSuggested) {
+      const t = appState.trade;
+      t.rating = clampNum(parseFloat(document.getElementById('tradeRating').value), 40, 150, 84);
+      t.value = clampNum(parseFloat(document.getElementById('tradeValue').value), 0.1, 300, 10);
+      t.buyPrice = document.getElementById('tradeBuyPrice').value;
+      t.madness = document.getElementById('tradeMadness').checked;
+
+      if (syncMultToSuggested) {
+        t.customMult = getSuggestedMultiplier(t.rating, t.madness);
+        document.getElementById('tradeCustomSlider').value = t.customMult;
+      }
+
+      updateBoostVisuals();
+      saveAppState();
+      renderTradeCalc();
+    }
+
+    function onTradeSliderChange() {
+      appState.trade.customMult = parseFloat(document.getElementById('tradeCustomSlider').value) || 2.0;
+      saveAppState();
+      renderTradeCalc();
+    }
+
+    function stepTradeMult(delta) {
+      const next = Math.max(1.2, Math.min(2.5, +(appState.trade.customMult + delta).toFixed(2)));
+      appState.trade.customMult = next;
+      document.getElementById('tradeCustomSlider').value = next;
+      saveAppState();
+      renderTradeCalc();
+    }
+
+    function setTradeMultTo(mode) {
+      const t = appState.trade;
+      t.customMult = mode === 'max' ? 2.5 : getSuggestedMultiplier(t.rating, t.madness);
+      document.getElementById('tradeCustomSlider').value = t.customMult;
+      saveAppState();
+      renderTradeCalc();
+    }
+
+    function renderTradeCalc() {
+      const t = appState.trade;
+      const val = Math.max(0.1, Number(t.value) || 0.1);
+      const maxPrice = +(val * 2.5).toFixed(1);
+      const sugMult = getSuggestedMultiplier(t.rating, t.madness);
+      const sugPrice = +(val * sugMult).toFixed(1);
+      const customMult = Math.max(1.2, Math.min(2.5, Number(t.customMult) || sugMult));
+      const customPrice = +(val * customMult).toFixed(1);
+
+      const sugEta = estimateSellHours(t.rating, sugPrice, sugMult, t.madness);
+      const curEta = estimateSellHours(t.rating, customPrice, customMult, t.madness);
+
+      document.getElementById('tradeSuggestedPrice').textContent = `${sugPrice}M`;
+      document.getElementById('tradeSuggestedMult').textContent = t.madness
+        ? 'المضاعف: 2.5× (جنون الانتقالات)'
+        : (t.rating < 85 ? 'المضاعف: 2.5× (أقل من 85)' : (t.rating <= 94 ? 'المضاعف: 2.0× – 2.2×' : 'المضاعف: 1.6× – 1.8×'));
+
+      document.getElementById('tradeMaxPrice').textContent = `${maxPrice}M`;
+      document.getElementById('tradeEtaText').textContent = formatEtaRange(curEta.minH, curEta.maxH);
+      document.getElementById('tradeCustomDisplay').textContent = `${customPrice}M (${customMult.toFixed(2)}×)`;
+
+      const speedBadge = document.getElementById('tradeSpeedBadge');
+      speedBadge.textContent = curEta.badge;
+      speedBadge.className = `badge ${curEta.cls}`;
+
+      const diffProfit = +(customPrice - sugPrice).toFixed(1);
+      const diffProfitEl = document.getElementById('tradeDiffProfit');
+      diffProfitEl.textContent = `${diffProfit >= 0 ? '+' : ''}${diffProfit}M`;
+      diffProfitEl.style.color = diffProfit > 0 ? '#34d399' : (diffProfit < 0 ? '#fca5a5' : 'var(--text)');
+
+      const avgDiffH = Math.round(((curEta.minH + curEta.maxH) - (sugEta.minH + sugEta.maxH)) / 2);
+      const diffEtaEl = document.getElementById('tradeDiffEta');
+      if (Math.abs(avgDiffH) < 2) {
+        diffEtaEl.textContent = 'نفس الوقت تقريباً';
+        diffEtaEl.style.color = 'var(--text)';
+      } else if (avgDiffH > 0) {
+        diffEtaEl.textContent = `+${avgDiffH} ساعة انتظار زيادة`;
+        diffEtaEl.style.color = '#fbbf24';
+      } else {
+        diffEtaEl.textContent = `أسرع بحوالي ${Math.abs(avgDiffH)} ساعة`;
+        diffEtaEl.style.color = '#34d399';
+      }
+
+      const buy = parseFloat(t.buyPrice);
+      const hasBuy = !isNaN(buy) && buy > 0;
+      const baseCost = hasBuy ? buy : val;
+      const netProfit = +(customPrice - baseCost).toFixed(1);
+      const pct = Math.round((netProfit / baseCost) * 100);
+
+      document.getElementById('tradeProfitLabel').textContent = hasBuy ? 'صافي الربح مقارنة بسعر الشراء' : 'الربح مقارنة بقيمة اللاعب الأساسية';
+      document.getElementById('tradeNetProfit').textContent = `${netProfit >= 0 ? '+' : ''}${netProfit}M`;
+      document.getElementById('tradeNetProfit').style.color = netProfit >= 0 ? '#34d399' : '#fca5a5';
+      document.getElementById('tradeProfitPct').textContent = `${pct >= 0 ? '+' : ''}${pct}%`;
+    }
+
+    function resetTradeCalc() {
+      appState.trade = getDefaultTradeState();
+      hydrateUIFromState();
+      saveAppState();
+      renderTradeCalc();
+      showToast('🧹 تم تصفير حاسبة التجارة');
+    }
+
+    /* ==================== SCREENSHOT AI EXTRACTION (MOBILE-SAFE) ==================== */
+    function toggleApiKeyBox() {
+      const box = document.getElementById('apiKeyBox');
+      box.classList.toggle('hidden');
+      document.getElementById('geminiApiKeyInput').value = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('geminiApiKeyInput').value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEYS.API_KEY, val);
+        showToast('✅ تم حفظ مفتاح الذكاء الاصطناعي على جهازك');
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.API_KEY);
+        showToast('تم مسح المفتاح');
+      }
+      document.getElementById('apiKeyBox').classList.add('hidden');
+    }
+
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('فشل قراءة الصورة'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => {
+            const raw = String(reader.result || '').split(',')[1];
+            resolve({ base64: raw, mimeType: file.type || 'image/jpeg' });
+          };
+          img.onload = () => {
+            try {
+              const maxSide = 1280;
+              let w = img.width, h = img.height;
+              if (w > maxSide || h > maxSide) {
+                const ratio = Math.min(maxSide / w, maxSide / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              resolve({ base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' });
+            } catch (err) {
+              const raw = String(reader.result || '').split(',')[1];
+              resolve({ base64: raw, mimeType: file.type || 'image/jpeg' });
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function callGeminiVision(images, promptText) {
+      const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+      if (!apiKey) {
+        toggleApiKeyBox();
+        throw new Error('أضف مفتاح Gemini API المجاني أولاً من زر «⚙️ مفتاح الذكاء الاصطناعي»');
+      }
+      const parts = [{ text: promptText }];
+      images.forEach(img => {
+        parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
+      });
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      if (!res.ok) throw new Error(`خطأ من الخدمة (${res.status}) — تأكد من المفتاح`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('لم يتم استخراج بيانات من الصورة');
+      return JSON.parse(text);
+    }
+
+    function renderDetectedPlayersUI(side, players, natMeta) {
+      const wrap = document.getElementById(side === 'my' ? 'myPlayersDetectedWrap' : 'oppPlayersDetectedWrap');
+      const listEl = document.getElementById(side === 'my' ? 'myPlayersDetectedList' : 'oppPlayersDetectedList');
+      const sumEl = document.getElementById(side === 'my' ? 'myNatSummary' : 'oppNatSummary');
+      if (!Array.isArray(players) || !players.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      sumEl.textContent = natMeta || `تم التعرف على ${players.length} لاعب`;
+      listEl.innerHTML = players.map(p => `• ${escapeHtml(p.name)} (${escapeHtml(p.nationality || 'غير معروف')})`).join('<br/>');
+    }
+
+    function computeNationalityBonus(players) {
+      if (!Array.isArray(players) || !players.length) return { active: false, meta: '+3% تناغم وقوة خفية' };
+      const counts = {};
+      players.forEach(p => {
+        const nat = (p.nationality || '').trim();
+        if (!nat || nat === 'غير معروف') return;
+        counts[nat] = (counts[nat] || 0) + 1;
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      if (!sorted.length) return { active: false, meta: '+3% تناغم وقوة خفية' };
+      const [topNat, count] = sorted[0];
+      if (count >= 6) {
+        return { active: true, meta: `مُفعّل تلقائياً — ${count} لاعبين من ${topNat} (+3%)` };
+      }
+      return { active: false, meta: `الأكثر: ${count} من ${topNat} (يحتاج 6 لتفعيل البونص)` };
+    }
+
+    async function handleMyScreenshot(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const status = document.getElementById('myScreenshotStatus');
+      status.textContent = '⏳ جاري ضغط وتحليل صورة تشكيلتك...';
+      try {
+        const img = await compressImageToBase64(file);
+        const prompt = `حلل سكرين شوت تشكيلة لعبة المدرب الأفضل (OSM) واستخرج JSON فقط بهذا الشكل:
+{"avgRating": number|null, "formation": string|null, "playerRatings": [numbers], "players": [{"name": string, "nationality": string}]}
+ملاحظة: اكتب الجنسية بالعربي (مثل: فرنسا، البرازيل، إسبانيا).`;
+        const parsed = await callGeminiVision([img], prompt);
+
+        if (parsed.avgRating) {
+          appState.match.myRating = clampNum(parsed.avgRating, 1, 150, appState.match.myRating);
+          document.getElementById('myRating').value = appState.match.myRating;
+        }
+        if (Array.isArray(parsed.playerRatings) && parsed.playerRatings.length) {
+          appState.match.calc11Values = Array(11).fill('');
+          parsed.playerRatings.slice(0, 11).forEach((v, i) => { appState.match.calc11Values[i] = String(v); });
+          render11Inputs();
+          update11Summary(true);
+        }
+        if (Array.isArray(parsed.players) && parsed.players.length) {
+          appState.match.myPlayersDetected = parsed.players.slice(0, 11);
+          const nat = computeNationalityBonus(appState.match.myPlayersDetected);
+          appState.match.myNatBonus = nat.active;
+          appState.match.myNatMeta = nat.meta;
+          document.getElementById('myNatBonus').checked = nat.active;
+          document.getElementById('myNatDesc').textContent = nat.meta;
+          renderDetectedPlayersUI('my', appState.match.myPlayersDetected, nat.meta);
+        }
+
+        status.textContent = `✅ تم استخراج البيانات بنجاح (التقييم: ${appState.match.myRating})`;
+        updateBoostVisuals();
+        saveAppState();
+        computeAndRenderMatch();
+        showToast('✅ تم تحديث بيانات فريقك من السكرين شوت');
+      } catch (err) {
+        status.textContent = `❌ ${err.message}`;
+      }
+    }
+
+    function handleOppFileSelect(slot, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      oppFilesBuffer[slot] = file;
+      const lbl = document.getElementById(slot === 'lineup' ? 'oppLineupLabel' : 'oppSpyLabel');
+      lbl.textContent = slot === 'lineup' ? '✅ تشكيلة الخصم جاهزة' : '✅ تقرير الجاسوس جاهز';
+      document.getElementById('oppScreenshotStatus').textContent = 'اضغط «تحليل صور الخصم» لاستخراج البيانات وتحديث التكتيك';
+    }
+
+    async function analyzeOppScreenshots() {
+      const files = [oppFilesBuffer.lineup, oppFilesBuffer.spy].filter(Boolean);
+      const status = document.getElementById('oppScreenshotStatus');
+      if (!files.length) {
+        showToast('اختر صورة واحدة على الأقل للخصم أولاً');
+        return;
+      }
+      status.textContent = '⏳ جاري تحليل صور الخصم...';
+      try {
+        const imgs = await Promise.all(files.map(compressImageToBase64));
+        const prompt = `حلل صور تشكيلة الخصم و/أو تقرير الجاسوس في لعبة المدرب الأفضل (OSM) واستخرج JSON فقط:
+{"oppRating": number|null, "oppFormation": string|null, "oppStyle": "اللعب على الأجناب"|"التمريرات"|"التسديد عن بعد"|"الهجمات المرتدة"|"الكرات الطويلة"|"unknown", "oppMarking": "دفاع منطقة"|"رقابة رجل لرجل"|"unknown", "oppOffside": "نعم"|"لا"|"unknown", "oppCamp": boolean|null, "oppSecret": boolean|null, "players": [{"name": string, "nationality": string}]}`;
+        const parsed = await callGeminiVision(imgs, prompt);
+
+        if (parsed.oppRating) {
+          appState.match.oppRating = clampNum(parsed.oppRating, 1, 150, appState.match.oppRating);
+          document.getElementById('oppRating').value = appState.match.oppRating;
+        }
+        if (parsed.oppFormation && document.querySelector(`#oppFormation option[value="${parsed.oppFormation}"]`)) {
+          appState.match.oppFormation = parsed.oppFormation;
+          document.getElementById('oppFormation').value = parsed.oppFormation;
+        }
+        if (parsed.oppStyle && parsed.oppStyle !== 'unknown') {
+          appState.match.oppStyle = parsed.oppStyle;
+          document.getElementById('oppStyle').value = parsed.oppStyle;
+        }
+        if (parsed.oppMarking && parsed.oppMarking !== 'unknown') {
+          appState.match.oppMarking = parsed.oppMarking;
+          document.getElementById('oppMarking').value = parsed.oppMarking;
+        }
+        if (parsed.oppOffside && parsed.oppOffside !== 'unknown') {
+          appState.match.oppOffside = parsed.oppOffside;
+          document.getElementById('oppOffside').value = parsed.oppOffside;
+        }
+        if (typeof parsed.oppCamp === 'boolean') {
+          appState.match.oppCamp = parsed.oppCamp;
+          document.getElementById('oppCamp').checked = parsed.oppCamp;
+        }
+        if (typeof parsed.oppSecret === 'boolean') {
+          appState.match.oppSecret = parsed.oppSecret;
+          document.getElementById('oppSecret').checked = parsed.oppSecret;
+        }
+        if (Array.isArray(parsed.players) && parsed.players.length) {
+          appState.match.oppPlayersDetected = parsed.players.slice(0, 11);
+          const nat = computeNationalityBonus(appState.match.oppPlayersDetected);
+          appState.match.oppNatBonus = nat.active;
+          appState.match.oppNatMeta = nat.meta;
+          document.getElementById('oppNatBonus').checked = nat.active;
+          document.getElementById('oppNatDesc').textContent = nat.meta;
+          renderDetectedPlayersUI('opp', appState.match.oppPlayersDetected, nat.meta);
+        }
+
+        status.textContent = '✅ تم استخراج بيانات الخصم وتحديث التكتيك تلقائياً';
+        updateBoostVisuals();
+        saveAppState();
+        computeAndRenderMatch();
+        showToast('✅ تم تحديث بيانات الخصم والتكتيك');
+      } catch (err) {
+        status.textContent = `❌ ${err.message}`;
+      }
+    }
+
+    /* ==================== INIT ==================== */
+    (function init() {
+      const savedState = safeLoadJSON(STORAGE_KEYS.STATE, null);
+      if (savedState) {
+        appState.activeTab = savedState.activeTab || 'match';
+        appState.match = Object.assign(getDefaultMatchState(), savedState.match || {});
+        appState.trade = Object.assign(getDefaultTradeState(), savedState.trade || {});
+      }
+      pinnedMatches = safeLoadJSON(STORAGE_KEYS.PINNED, []);
+      if (!Array.isArray(pinnedMatches)) pinnedMatches = [];
+
+      tacticStats = safeLoadJSON(STORAGE_KEYS.STATS, {});
+      if (!tacticStats || typeof tacticStats !== 'object') tacticStats = {};
+
+      hydrateUIFromState();
+      renderPinnedMatches();
+      computeAndRenderMatch();
+      renderTradeCalc();
+    })();
+  </script>
+</body>
+</html>
