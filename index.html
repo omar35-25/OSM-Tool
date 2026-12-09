@@ -2540,30 +2540,59 @@
         parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
       });
 
-      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { responseMimeType: 'application/json' }
-        })
-      });
-      if (!res.ok) {
-        let detail = '';
+      const models = [
+        'gemini-2.5-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-flash-latest',
+        'gemini-2.0-flash'
+      ];
+
+      let lastErr = null;
+      for (let i = 0; i < models.length; i++) {
+        const model = models[i];
         try {
-          const errData = await res.json();
-          if (errData?.error?.message) detail = ` - ${errData.error.message}`;
-        } catch (_) {}
-        throw new Error(`خطأ من الخدمة (${res.status}${detail})`);
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-goog-api-key': apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+
+          if (!res.ok) {
+            let detail = '';
+            try {
+              const errData = await res.json();
+              if (errData?.error?.message) detail = ` - ${errData.error.message}`;
+            } catch (_) {}
+            if ([503, 429, 404, 500].includes(res.status) && i < models.length - 1) {
+              lastErr = new Error(`خطأ من الخدمة (${res.status}${detail})`);
+              continue;
+            }
+            throw new Error(`خطأ من الخدمة (${res.status}${detail})`);
+          }
+
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) {
+            if (i < models.length - 1) continue;
+            throw new Error('لم يتم استخراج بيانات من الصورة');
+          }
+          const cleanText = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          return JSON.parse(cleanText);
+        } catch (err) {
+          lastErr = err;
+          if (i < models.length - 1 && !String(err.message || '').includes('API key')) {
+            continue;
+          }
+          throw err;
+        }
       }
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('لم يتم استخراج بيانات من الصورة');
-      const cleanText = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-      return JSON.parse(cleanText);
+      throw lastErr || new Error('تعذر الاتصال بخدمة تحليل الصور حالياً');
     }
 
     function renderDetectedPlayersUI(side, players, natMeta) {
