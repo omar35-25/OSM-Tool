@@ -919,7 +919,7 @@
             <div class="field">
               <label for="geminiApiKeyInput">مفتاح Gemini API المجاني (لتشغيل قراءة الصور على GitHub Pages)</label>
               <div style="display:flex;gap:8px;">
-                <input type="password" id="geminiApiKeyInput" placeholder="الصق المفتاح هنا (AIza...)" />
+                <input type="password" id="geminiApiKeyInput" placeholder="الصق المفتاح هنا (AQ... أو AIza...)" />
                 <button class="btn btn-primary btn-sm" onclick="saveApiKey()">حفظ</button>
               </div>
               <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">يُحفظ المفتاح محلياً على جهازك فقط.</div>
@@ -2530,7 +2530,7 @@
     }
 
     async function callGeminiVision(images, promptText) {
-      const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+      const apiKey = (localStorage.getItem(STORAGE_KEYS.API_KEY) || '').trim();
       if (!apiKey) {
         toggleApiKeyBox();
         throw new Error('أضف مفتاح Gemini API المجاني أولاً من زر «⚙️ مفتاح الذكاء الاصطناعي»');
@@ -2541,18 +2541,29 @@
       });
 
       const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-goog-api-key': apiKey }
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-goog-api-key': apiKey
+        },
         body: JSON.stringify({
           contents: [{ parts }],
           generationConfig: { responseMimeType: 'application/json' }
         })
       });
-      if (!res.ok) throw new Error(`خطأ من الخدمة (${res.status}) — تأكد من المفتاح`);
+      if (!res.ok) {
+        let detail = '';
+        try {
+          const errData = await res.json();
+          if (errData?.error?.message) detail = ` - ${errData.error.message}`;
+        } catch (_) {}
+        throw new Error(`خطأ من الخدمة (${res.status}${detail})`);
+      }
       const data = await res.json();
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!text) throw new Error('لم يتم استخراج بيانات من الصورة');
-      return JSON.parse(text);
+      const cleanText = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      return JSON.parse(cleanText);
     }
 
     function renderDetectedPlayersUI(side, players, natMeta) {
